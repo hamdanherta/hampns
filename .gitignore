@@ -3,9 +3,11 @@ node_modules/
 
 # Build output & cache
 dist/
+dist-desktop/
 dev-dist/
 .vite/
 *.tsbuildinfo
+*.exe
 
 # Test artifacts
 playwright-report/

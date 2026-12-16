@@ -12,8 +12,39 @@ export interface UpdateCheckResult {
   apkDownloadUrl?: string;
   apkFileName?: string;
   apkSizeBytes?: number;
+  exeDownloadUrl?: string;
+  exeFileName?: string;
+  exeSizeBytes?: number;
   releasePageUrl: string;
   message: string;
+}
+
+export interface DesktopUpdateProgress {
+  percent: number;
+  receivedBytes: number;
+  totalBytes: number;
+}
+
+export interface HampnsDesktopBridge {
+  isDesktopApp: boolean;
+  platform: string;
+  getAppInfo: () => Promise<{ version: string; platform: string; isPackaged: boolean }>;
+  showNotification: (title: string, body: string) => Promise<boolean>;
+  downloadAndInstallUpdate: (
+    url: string,
+    fileName: string,
+  ) => Promise<{ ok: boolean; filePath?: string; error?: string }>;
+  onUpdateProgress: (cb: (progress: DesktopUpdateProgress) => void) => () => void;
+}
+
+export function getDesktopBridge(): HampnsDesktopBridge | undefined {
+  if (typeof window === 'undefined') return undefined;
+  const bridge = (window as unknown as { hampnsDesktop?: HampnsDesktopBridge }).hampnsDesktop;
+  return bridge?.isDesktopApp ? bridge : undefined;
+}
+
+export function isWindowsDesktopApp(): boolean {
+  return Boolean(getDesktopBridge());
 }
 
 export function normalizeVersion(raw: string): [number, number, number] {
@@ -88,6 +119,7 @@ export async function checkGithubUpdate(
       const data = (await res.json()) as GithubReleaseResponse;
       const latestTag = (data.tag_name ?? currentVersion).replace(/^v/i, '');
       const apkAsset = data.assets?.find((a) => a.name?.toLowerCase().endsWith('.apk'));
+      const exeAsset = data.assets?.find((a) => a.name?.toLowerCase().endsWith('.exe'));
       const cmp = compareSemver(currentVersion, latestTag);
 
       if (cmp < 0) {
@@ -101,6 +133,9 @@ export async function checkGithubUpdate(
           apkDownloadUrl: apkAsset?.browser_download_url,
           apkFileName: apkAsset?.name,
           apkSizeBytes: apkAsset?.size,
+          exeDownloadUrl: exeAsset?.browser_download_url,
+          exeFileName: exeAsset?.name,
+          exeSizeBytes: exeAsset?.size,
           releasePageUrl: data.html_url || `${GITHUB_REPO_URL}/releases/latest`,
           message: `Tersedia versi baru v${latestTag} di GitHub!`,
         };
@@ -114,6 +149,8 @@ export async function checkGithubUpdate(
         publishedAt: data.published_at,
         apkDownloadUrl: apkAsset?.browser_download_url,
         apkFileName: apkAsset?.name,
+        exeDownloadUrl: exeAsset?.browser_download_url,
+        exeFileName: exeAsset?.name,
         releasePageUrl: data.html_url || `${GITHUB_REPO_URL}/releases`,
         message: `Aplikasi sudah menggunakan versi terbaru (v${currentVersion}).`,
       };

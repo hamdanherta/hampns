@@ -78,6 +78,22 @@ Aplikasi ini murni file statis di folder `dist/`, sehingga bisa di-deploy gratis
 
 ---
 
+## Cara Install Aplikasi Desktop Windows Offline (`.exe`)
+
+Aplikasi Desktop Windows berjalan **100% offline tanpa browser dan tanpa CMD** (dibungkus Electron dengan origin internal `hampns://app` sehingga seluruh riwayat skor, bookmark, dan jadwal alarm aman tersimpan lintas versi).
+
+### Install `.exe` Siap Pakai
+1. Jalankan file `HamPNS-Setup-v1.1.0.exe` (tersedia di folder terluar proyek atau di [GitHub Releases](https://github.com/hamdanherta/hampns/releases)).
+2. Aplikasi otomatis terpasang ke Start Menu & Desktop tanpa perlu hak Administrator.
+3. Saat nanti ada versi baru di GitHub, cukup buka **Pengaturan -> Cek Update Sekarang -> Download & Install Windows**, maka installer terbaru otomatis terunduh dan memperbarui aplikasi di tempat.
+
+### Build `.exe` Lokal (Developer)
+```powershell
+npm run desktop:build
+```
+
+---
+
 ## Cara Install Aplikasi Android Offline (APK)
 
 Proyek ini sudah dibungkus menggunakan **Capacitor Android** (`id.hampns.app`) sehingga bisa dijalankan 100% offline sebagai aplikasi Android native lengkap dengan notifikasi lokal.

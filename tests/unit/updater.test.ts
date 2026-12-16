@@ -25,6 +25,12 @@ describe('GitHub Update Checker Engine', () => {
               'https://github.com/hamdanherta/hampns/releases/download/v1.2.0/HamPNS-v1.2.0.apk',
             size: 5_242_880,
           },
+          {
+            name: 'HamPNS-Setup-v1.2.0.exe',
+            browser_download_url:
+              'https://github.com/hamdanherta/hampns/releases/download/v1.2.0/HamPNS-Setup-v1.2.0.exe',
+            size: 82_000_000,
+          },
         ],
       }),
     })) as unknown as typeof fetch;
@@ -33,6 +39,7 @@ describe('GitHub Update Checker Engine', () => {
     expect(res.status).toBe('update_available');
     expect(res.latestVersion).toBe('1.2.0');
     expect(res.apkDownloadUrl).toContain('HamPNS-v1.2.0.apk');
+    expect(res.exeDownloadUrl).toContain('HamPNS-Setup-v1.2.0.exe');
     expect(res.releaseNotes).toContain('soal HOTS');
   });
 

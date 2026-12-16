@@ -91,7 +91,20 @@ export async function requestBrowserNotificationPermission(): Promise<Notificati
 }
 
 export function showBrowserNotification(title: string, body: string): boolean {
-  if (typeof window === 'undefined' || !('Notification' in window)) return false;
+  if (typeof window === 'undefined') return false;
+
+  // Jika berjalan di Aplikasi Desktop Windows (Electron), pakai notifikasi native Windows.
+  const desktopBridge = (
+    window as unknown as {
+      hampnsDesktop?: { isDesktopApp?: boolean; showNotification?: (t: string, b: string) => Promise<boolean> };
+    }
+  ).hampnsDesktop;
+  if (desktopBridge?.isDesktopApp && desktopBridge.showNotification) {
+    void desktopBridge.showNotification(title, body);
+    return true;
+  }
+
+  if (!('Notification' in window)) return false;
   if (Notification.permission !== 'granted') return false;
   try {
     const baseUrl = import.meta.env.BASE_URL || '/';

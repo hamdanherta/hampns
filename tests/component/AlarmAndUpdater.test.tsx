@@ -65,5 +65,53 @@ describe('Komponen Alarm Modal, Pengaturan Pengingat, dan Cek Update GitHub', ()
       await screen.findByRole('button', { name: /download & install apk v1\.3\.0/i }),
     ).toBeInTheDocument();
   });
+
+  it('UpdateCheckerSection pada Windows Desktop (.exe) memanggil bridge downloadAndInstallUpdate', async () => {
+    const user = userEvent.setup();
+    const downloadMock = vi.fn(async () => ({ ok: true, filePath: 'C:\\Temp\\HamPNS-Setup-v1.5.0.exe' }));
+    (window as unknown as { hampnsDesktop?: unknown }).hampnsDesktop = {
+      isDesktopApp: true,
+      platform: 'win32',
+      getAppInfo: vi.fn(async () => ({ version: '1.1.0', platform: 'win32', isPackaged: true })),
+      showNotification: vi.fn(async () => true),
+      downloadAndInstallUpdate: downloadMock,
+      onUpdateProgress: () => () => {},
+    };
+
+    try {
+      const mockFetch = vi.fn(async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          tag_name: 'v1.5.0',
+          name: 'HamPNS v1.5.0',
+          body: 'Update desktop & mobile.',
+          html_url: 'https://github.com/hamdanherta/hampns/releases/tag/v1.5.0',
+          assets: [
+            {
+              name: 'HamPNS-Setup-v1.5.0.exe',
+              browser_download_url:
+                'https://github.com/hamdanherta/hampns/releases/download/v1.5.0/HamPNS-Setup-v1.5.0.exe',
+              size: 83_886_080,
+            },
+          ],
+        }),
+      })) as unknown as typeof fetch;
+
+      render(<UpdateCheckerSection fetcher={mockFetch} />);
+      expect(screen.getByText(/windows desktop \(\.exe\) offline/i)).toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: /cek update sekarang/i }));
+      const btn = await screen.findByRole('button', { name: /download & install windows v1\.5\.0/i });
+      await user.click(btn);
+
+      expect(downloadMock).toHaveBeenCalledWith(
+        'https://github.com/hamdanherta/hampns/releases/download/v1.5.0/HamPNS-Setup-v1.5.0.exe',
+        'HamPNS-Setup-v1.5.0.exe',
+      );
+    } finally {
+      delete (window as unknown as { hampnsDesktop?: unknown }).hampnsDesktop;
+    }
+  });
 });
 
