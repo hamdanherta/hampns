@@ -94,10 +94,11 @@ export function showBrowserNotification(title: string, body: string): boolean {
   if (typeof window === 'undefined' || !('Notification' in window)) return false;
   if (Notification.permission !== 'granted') return false;
   try {
+    const baseUrl = import.meta.env.BASE_URL || '/';
     new Notification(title, {
       body,
-      icon: '/icons/icon-192.png',
-      badge: '/favicon-64.png',
+      icon: `${baseUrl}icons/icon-192.png`,
+      badge: `${baseUrl}favicon-64.png`,
     });
     return true;
   } catch {

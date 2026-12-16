@@ -49,6 +49,7 @@ export function AppShell({
 }: AppShellProps) {
   const location = useLocation();
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const logoSrc = `${import.meta.env.BASE_URL}logo.png`;
 
   useEffect(() => {
     const onBeforeInstall = (event: Event) => {
@@ -93,7 +94,7 @@ export function AppShell({
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <Link to="/" className="flex items-center gap-2.5 focus-visible:rounded-lg">
               <img
-                src="/logo.png"
+                src={logoSrc}
                 alt="Logo HamPNS"
                 width={38}
                 height={38}
@@ -151,7 +152,7 @@ export function AppShell({
         <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-surface/95 px-3 py-2.5 backdrop-blur-sm lg:hidden">
           <Link to="/" className="flex min-w-0 items-center gap-2">
             <img
-              src="/logo.png"
+              src={logoSrc}
               alt="Logo HamPNS"
               width={32}
               height={32}
