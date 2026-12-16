@@ -1,0 +1,152 @@
+@import 'katex/dist/katex.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f4f7fc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #edf2fb;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #cbd5e1;
+  --accent: #2e7dfc;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6f0ff;
+  --status-ok: #0b6e4f;
+  --status-ok-soft: #dcfce7;
+  --status-warn: #92400e;
+  --status-warn-soft: #fef3c7;
+  --status-danger: #b91c1c;
+  --status-danger-soft: #fee2e2;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(46, 125, 252, 0.05);
+  --shadow-lift: 0 6px 18px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(46, 125, 252, 0.1);
+  --question-font-size: 1rem;
+  --question-line-height: 1.65;
+}
+
+.dark {
+  --bg-canvas: #0b0f1a;
+  --bg-surface: #121827;
+  --bg-elevated: #1b2438;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-subtle: #2b3854;
+  --accent: #2e7dfc;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(46, 125, 252, 0.2);
+  --status-ok: #a3e635;
+  --status-ok-soft: rgba(163, 230, 53, 0.16);
+  --status-warn: #fbbf24;
+  --status-warn-soft: rgba(251, 191, 36, 0.16);
+  --status-danger: #fb7185;
+  --status-danger-soft: rgba(251, 113, 133, 0.16);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.25);
+  --shadow-lift: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(46, 125, 252, 0.35);
+}
+
+html[data-font-size='small'] {
+  --question-font-size: 0.92rem;
+}
+
+html[data-font-size='medium'] {
+  --question-font-size: 1rem;
+}
+
+html[data-font-size='large'] {
+  --question-font-size: 1.14rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100dvh;
+  }
+
+  /* Transisi tema halus saat berpindah mode terang/malam. */
+  html {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  /* Pastikan semua kontrol aktif menunjukkan kursor pointer (R-39). */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* Fokus keyboard kontras tinggi di kedua tema (R-32). */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.question-prose {
+  font-size: var(--question-font-size);
+  line-height: var(--question-line-height);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Pastikan rumus KaTeX panjang tidak menyebabkan scroll horizontal halaman. */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex {
+  color: inherit;
+}
+
+/* Safe-area padding untuk perangkat berponi / home indicator. */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.min-h-dvh-screen {
+  min-height: 100dvh;
+}
+
+/* Aksen glow terukur hanya pada elemen prioritas di Mode Malam. */
+.dark .neon-focus-ring {
+  box-shadow: 0 0 0 1px rgba(46, 125, 252, 0.45), 0 0 18px rgba(46, 125, 252, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

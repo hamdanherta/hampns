@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HamPNS</string>
+    <string name="title_activity_main">HamPNS</string>
+    <string name="package_name">id.hampns.app</string>
+    <string name="custom_url_scheme">id.hampns.app</string>
+</resources>
