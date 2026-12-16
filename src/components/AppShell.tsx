@@ -34,6 +34,13 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/pengaturan', label: 'Pengaturan', shortLabel: 'Atur', icon: Settings },
 ];
 
+const MOBILE_NAV_ITEMS: NavItem[] = [
+  { to: '/', label: 'Beranda', shortLabel: 'Utama', icon: LayoutDashboard },
+  { to: '/belajar', label: 'Mode Belajar', shortLabel: 'Belajar', icon: BookOpen },
+  { to: '/tryout', label: 'Tryout CAT', shortLabel: 'Tryout', icon: ClipboardCheck },
+  { to: '/pengaturan', label: 'Pengaturan', shortLabel: 'Atur', icon: Settings },
+];
+
 interface AppShellProps {
   children: ReactNode;
   hideNavigation?: boolean;
@@ -147,25 +154,25 @@ export function AppShell({
         </aside>
       )}
 
-      {/* Header Mobile / Tablet */}
+      {/* Header Mobile / Tablet (solid tanpa blur, logo & teks lebih besar) */}
       {!hideNavigation && (
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-surface/95 px-3 py-2.5 backdrop-blur-sm lg:hidden">
-          <Link to="/" className="flex min-w-0 items-center gap-2">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-surface px-4 py-3 shadow-sm lg:hidden">
+          <Link to="/" className="flex min-w-0 items-center gap-3">
             <img
               src={logoSrc}
               alt="Logo HamPNS"
-              width={32}
-              height={32}
-              className="h-8 w-8 shrink-0 rounded-lg object-contain"
+              width={42}
+              height={42}
+              className="h-10 w-10 shrink-0 rounded-xl object-contain"
             />
-            <span className="truncate text-base font-bold tracking-tight text-ink">HamPNS</span>
+            <span className="truncate text-xl font-extrabold tracking-tight text-ink">HamPNS</span>
           </Link>
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-2">
             {installPrompt && (
               <button
                 type="button"
                 onClick={handleInstall}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-accent px-2.5 py-2 text-xs font-semibold text-accent-ink"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-xs font-bold text-accent-ink"
               >
                 <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Install</span>
@@ -200,21 +207,21 @@ export function AppShell({
           className={
             hideNavigation
               ? 'w-full max-w-full min-w-0 flex-1'
-              : 'mx-auto w-full max-w-6xl min-w-0 flex-1 px-3 py-4 pb-24 sm:px-5 sm:py-6 lg:px-8 lg:pb-8'
+              : 'mx-auto w-full max-w-6xl min-w-0 flex-1 px-3 py-4 pb-28 sm:px-5 sm:py-6 lg:px-8 lg:pb-8'
           }
         >
           {children}
         </main>
       </div>
 
-      {/* Bottom Navigation Mobile / Tablet */}
+      {/* Bottom Navigation Mobile / Tablet (4 menu utama, solid tanpa blur, ikon & teks lebih besar) */}
       {!hideNavigation && (
         <nav
           aria-label="Navigasi bawah mobile"
-          className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-1 pt-1 backdrop-blur-sm lg:hidden"
+          className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface px-2 py-2 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] dark:shadow-[0_-4px_16px_rgba(0,0,0,0.45)] lg:hidden"
         >
-          <div className="mx-auto grid max-w-xl grid-cols-6 gap-0.5">
-            {NAV_ITEMS.map((item) => {
+          <div className="mx-auto grid max-w-xl grid-cols-4 gap-1.5">
+            {MOBILE_NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = isActivePath(item.to);
               return (
@@ -223,12 +230,12 @@ export function AppShell({
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
                   aria-label={item.label}
-                  className={`flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1 text-[10px] font-semibold transition sm:text-xs ${
-                    active ? 'bg-accent-soft text-accent' : 'text-muted hover:text-ink'
+                  className={`flex min-h-[62px] min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[13px] font-bold transition ${
+                    active ? 'bg-accent-soft text-accent' : 'text-muted hover:bg-elevated hover:text-ink'
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="max-w-full truncate">{item.shortLabel}</span>
+                  <Icon className="h-6 w-6 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                  <span className="max-w-full truncate leading-tight">{item.shortLabel}</span>
                 </Link>
               );
             })}

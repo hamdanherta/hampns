@@ -167,7 +167,7 @@ export function getCategoryByName(subtest: Subtest, name: string): CategoryMeta 
   );
 }
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 export const GITHUB_OWNER = 'hamdanherta';
 export const GITHUB_REPO = 'hampns';
 export const GITHUB_REPO_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;

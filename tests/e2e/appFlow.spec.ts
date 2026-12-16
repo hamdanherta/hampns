@@ -330,6 +330,19 @@ test.describe('HamPNS E2E Lengkap (Bagian 10.3)', () => {
     const naturalWidth = await logoImg.evaluate((el) => (el as HTMLImageElement).naturalWidth);
     expect(naturalWidth).toBeGreaterThan(0);
 
+    // Pada mobile, pastikan navbar bawah solid tanpa blur dan hanya punya 4 menu (Utama, Belajar, Tryout, Atur)
+    const vp = page.viewportSize();
+    if (vp && vp.width < 1024) {
+      const mobileNav = page.getByRole('navigation', { name: /navigasi bawah mobile/i });
+      await expect(mobileNav).toBeVisible();
+      const navLinks = mobileNav.getByRole('link');
+      await expect(navLinks).toHaveCount(4);
+      const navTexts = await navLinks.allInnerTexts();
+      expect(navTexts.map((t) => t.trim())).toEqual(['Utama', 'Belajar', 'Tryout', 'Atur']);
+      const navBlur = await mobileNav.evaluate((el) => getComputedStyle(el).backdropFilter);
+      expect(navBlur).toBe('none');
+    }
+
     // Cek CSS variable accent #2e7dfc
     const accentVar = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().toLowerCase(),
