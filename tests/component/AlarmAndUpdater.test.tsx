@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AlarmModal } from '../../src/components/AlarmModal';
+import { MobileOnboardingSplash } from '../../src/components/MobileOnboardingSplash';
 import { ReminderSettingsSection } from '../../src/components/ReminderSettingsSection';
 import { UpdateCheckerSection } from '../../src/components/UpdateCheckerSection';
 import { useReminderStore } from '../../src/hooks/useReminderStore';
@@ -111,6 +112,28 @@ describe('Komponen Alarm Modal, Pengaturan Pengingat, dan Cek Update GitHub', ()
       );
     } finally {
       delete (window as unknown as { hampnsDesktop?: unknown }).hampnsDesktop;
+    }
+  });
+
+  it('MobileOnboardingSplash tampil pada APK Android selama 2 detik lalu otomatis menghilang', async () => {
+    vi.useFakeTimers();
+    (window as unknown as { Capacitor?: { isNativePlatform: () => boolean } }).Capacitor = {
+      isNativePlatform: () => true,
+    };
+
+    try {
+      render(<MobileOnboardingSplash durationMs={2000} />);
+      expect(screen.getByLabelText(/layar sambutan hampns/i)).toBeInTheDocument();
+      expect(screen.getByText(/pengembang herta devlabs by hamdani/i)).toBeInTheDocument();
+
+      await vi.advanceTimersByTimeAsync(1900);
+      expect(screen.getByLabelText(/layar sambutan hampns/i)).toBeInTheDocument();
+
+      await vi.advanceTimersByTimeAsync(200);
+      expect(screen.queryByLabelText(/layar sambutan hampns/i)).not.toBeInTheDocument();
+    } finally {
+      delete (window as unknown as { Capacitor?: unknown }).Capacitor;
+      vi.useRealTimers();
     }
   });
 });

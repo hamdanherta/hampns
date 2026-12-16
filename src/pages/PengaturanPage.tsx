@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
 import { Download, Info, Trash2, Upload } from 'lucide-react';
-import { APP_VERSION } from '../config/skdConfig';
+import { APP_DEVELOPER, APP_VERSION } from '../config/skdConfig';
 import { repo, validateQuestionArrayJson } from '../db/repository';
 import { useThemeStore } from '../hooks/useTheme';
 import { useToastStore } from '../hooks/useToast';
@@ -359,6 +359,7 @@ export function PengaturanPage() {
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
           <div className="min-w-0 space-y-1 text-xs leading-relaxed text-muted">
             <p className="font-bold text-ink">HamPNS v{APP_VERSION}</p>
+            <p className="font-semibold text-ink">Pengembang {APP_DEVELOPER}</p>
             <p>
               Seluruh bank soal awal dan rangkuman materi adalah bahan latihan mandiri buatan untuk persiapan belajar SKD CPNS. Selalu cocokkan ketentuan resmi seleksi terbaru dengan pengumuman BKN dan KemenPANRB.
             </p>

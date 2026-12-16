@@ -387,7 +387,8 @@ test.describe('HamPNS E2E Lengkap (Bagian 10.3)', () => {
     await page.getByRole('button', { name: /tes notifikasi biasa/i }).click();
     await expect(page.getByRole('status').first()).toBeVisible();
 
-    // Uji Cek Update dari GitHub
+    // Uji Cek Update dari GitHub & Info Pengembang aplikasi
+    await expect(page.getByText(/pengembang herta devlabs by hamdani/i)).toBeVisible();
     await page.getByRole('button', { name: /cek update sekarang/i }).click();
     await expect(page.getByRole('button', { name: /download & install apk v1\.5\.0/i })).toBeVisible();
     if (viewport && viewport.width >= 1200) {
@@ -395,6 +396,18 @@ test.describe('HamPNS E2E Lengkap (Bagian 10.3)', () => {
         .getByRole('button', { name: /download & install apk v1\.5\.0/i })
         .scrollIntoViewIfNeeded();
       await page.screenshot({ path: 'tests/screenshots/updater_1440px.png', fullPage: false });
+    }
+
+    // Uji layar onboarding mobile 2 detik (memunculkan Pengembang Herta Devlabs by Hamdani lalu otomatis hilang)
+    if (viewport && viewport.width < 1024) {
+      await page.goto('/?onboarding=1');
+      const splash = page.getByLabel(/layar sambutan hampns/i);
+      await expect(splash).toBeVisible();
+      await expect(splash.getByText(/pengembang herta devlabs by hamdani/i)).toBeVisible();
+      if (viewport.width >= 380 && viewport.width <= 420) {
+        await page.screenshot({ path: 'tests/screenshots/onboarding_mobile_390px.png', fullPage: false });
+      }
+      await expect(splash).toHaveCount(0, { timeout: 4000 });
     }
   });
 });

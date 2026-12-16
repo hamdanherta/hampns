@@ -139,6 +139,20 @@ html[data-font-size='large'] {
   box-shadow: 0 0 0 1px rgba(46, 125, 252, 0.45), 0 0 18px rgba(46, 125, 252, 0.2);
 }
 
+@keyframes onboarding-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-onboarding-progress {
+  transform-origin: left center;
+  animation: onboarding-progress 2s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

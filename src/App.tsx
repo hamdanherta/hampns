@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { registerSW } from 'virtual:pwa-register';
 import { AppShell } from './components/AppShell';
+import { MobileOnboardingSplash } from './components/MobileOnboardingSplash';
 import { ReminderManager } from './components/ReminderManager';
 import { useThemeStore } from './hooks/useTheme';
 import { DashboardPage } from './pages/DashboardPage';
@@ -58,6 +59,7 @@ export function App() {
       updateAvailable={updateAvailable}
       onApplyUpdate={handleApplyUpdate}
     >
+      <MobileOnboardingSplash />
       <ReminderManager />
       <Routes>
         <Route path="/" element={<DashboardPage />} />
