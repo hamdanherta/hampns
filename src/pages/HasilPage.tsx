@@ -8,6 +8,7 @@ import { useToastStore } from '../hooks/useToast';
 import type { Attempt, Question } from '../types';
 import { QuestionCard } from '../components/QuestionCard';
 import { PassingGradeMeter } from '../components/VisualMotifs';
+import { ResultVerdictCard } from '../components/ResultVerdictCard';
 
 type ReviewFilter = 'all' | 'correct' | 'wrong' | 'empty' | 'flagged' | 'bookmarked';
 
@@ -146,6 +147,14 @@ export function HasilPage() {
 
   return (
     <div className="space-y-6">
+      <ResultVerdictCard
+        passed={score.passed}
+        total={score.total}
+        maxTotal={score.maxTotal}
+        modeLabel={cfg.label}
+        subtests={subtestCards}
+      />
+
       {/* Raport Status Kelulusan */}
       <section className="rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
