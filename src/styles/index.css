@@ -4,26 +4,58 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================================
+   HamPNS Dual-Platform Design System
+   - Mobile (< 1024px): Clean Tactile Monochrome Light + Royal Cobalt Blue
+   - Windows/Web (>= 1024px): Clean Airy 3-Pane Workspace + Royal Cobalt Blue
+   ============================================================================ */
+
 :root {
-  --bg-canvas: #f4f7fc;
+  /* Mobile Base Tokens (mobile-ui-design) */
+  --bg-canvas: #f4f4f6;
   --bg-surface: #ffffff;
-  --bg-elevated: #edf2fb;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border-subtle: #cbd5e1;
-  --accent: #2e7dfc;
+  --bg-elevated: #f0f0f3;
+  --text-primary: #111113;
+  --text-secondary: #7a7a82;
+  --text-muted: #b0b0b8;
+  --border-subtle: #e8e8ed;
+  --border-row: #efeff3;
+
+  /* Swappable Royal Cobalt Blue Accent (WCAG AA 6.27:1 on white) */
+  --accent: #0b57d0;
+  --accent-hover: #0944a3;
   --accent-ink: #ffffff;
-  --accent-soft: #e6f0ff;
+  --accent-soft: #e8f0fe;
+
+  /* Semantic Status */
   --status-ok: #0b6e4f;
-  --status-ok-soft: #dcfce7;
+  --status-ok-soft: #e6f6ef;
   --status-warn: #92400e;
   --status-warn-soft: #fef3c7;
   --status-danger: #b91c1c;
   --status-danger-soft: #fee2e2;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(46, 125, 252, 0.05);
-  --shadow-lift: 0 6px 18px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(46, 125, 252, 0.1);
+
+  /* Soft Diffused Ambient Elevation (No harsh card borders) */
+  --shadow-card: 0 4px 18px rgba(17, 17, 19, 0.045), 0 0 0 1px rgba(17, 17, 19, 0.025);
+  --shadow-lift: 0 8px 24px rgba(17, 17, 19, 0.075), 0 0 0 1px rgba(17, 17, 19, 0.03);
   --question-font-size: 1rem;
   --question-line-height: 1.65;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    /* Web & Windows Desktop Base Tokens (web-windows-ui-design) */
+    --bg-canvas: #f6f8fc;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --text-primary: #0f1d3a;
+    --text-secondary: #4b5874;
+    --text-muted: #8fa2be;
+    --border-subtle: #e5eaf2;
+    --border-row: #f1f5f9;
+    --shadow-card: 0 6px 24px rgba(15, 35, 95, 0.045);
+    --shadow-lift: 0 4px 14px rgba(15, 35, 95, 0.06);
+  }
 }
 
 .dark {
@@ -32,18 +64,21 @@
   --bg-elevated: #1b2438;
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --border-subtle: #2b3854;
-  --accent: #2e7dfc;
+  --text-muted: #64748b;
+  --border-subtle: #24314a;
+  --border-row: #1d283f;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(46, 125, 252, 0.2);
+  --accent-soft: rgba(59, 130, 246, 0.18);
   --status-ok: #a3e635;
   --status-ok-soft: rgba(163, 230, 53, 0.16);
   --status-warn: #fbbf24;
   --status-warn-soft: rgba(251, 191, 36, 0.16);
   --status-danger: #fb7185;
   --status-danger-soft: rgba(251, 113, 133, 0.16);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.25);
-  --shadow-lift: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(46, 125, 252, 0.35);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-lift: 0 8px 26px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(59, 130, 246, 0.25);
 }
 
 html[data-font-size='small'] {
@@ -69,16 +104,35 @@ html[data-font-size='large'] {
   body {
     max-width: 100%;
     overflow-x: clip;
-    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
     min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
 
-  /* Transisi tema halus saat berpindah mode terang/malam. */
   html {
     transition: background-color 180ms ease, color 180ms ease;
   }
 
-  /* Pastikan semua kontrol aktif menunjukkan kursor pointer (R-39). */
+  /* Slim 4px desktop scrollbar tinted with Royal Cobalt Blue */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--accent);
+  }
+
   a[href],
   button:not(:disabled),
   summary,
@@ -99,11 +153,14 @@ html[data-font-size='large'] {
     cursor: not-allowed;
   }
 
-  /* Fokus keyboard kontras tinggi di kedua tema (R-32). */
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .question-prose {
@@ -113,7 +170,6 @@ html[data-font-size='large'] {
   word-break: break-word;
 }
 
-/* Pastikan rumus KaTeX panjang tidak menyebabkan scroll horizontal halaman. */
 .katex-display {
   max-width: 100%;
   overflow-x: auto;
@@ -125,18 +181,12 @@ html[data-font-size='large'] {
   color: inherit;
 }
 
-/* Safe-area padding untuk perangkat berponi / home indicator. */
 .pb-safe {
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 .min-h-dvh-screen {
   min-height: 100dvh;
-}
-
-/* Aksen glow terukur hanya pada elemen prioritas di Mode Malam. */
-.dark .neon-focus-ring {
-  box-shadow: 0 0 0 1px rgba(46, 125, 252, 0.45), 0 0 18px rgba(46, 125, 252, 0.2);
 }
 
 @keyframes onboarding-progress {
@@ -163,4 +213,3 @@ html[data-font-size='large'] {
     scroll-behavior: auto !important;
   }
 }
-

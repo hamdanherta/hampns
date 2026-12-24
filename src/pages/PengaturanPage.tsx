@@ -113,22 +113,26 @@ export function PengaturanPage() {
   ];
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-6">
-        <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">Pengaturan</h1>
-        <p className="mt-1 text-sm text-muted">
-          Sesuaikan tampilan, ukuran huruf soal, kelola bank soal kustom, serta ekspor/impor backup data lokal.
+    <div className="space-y-5">
+      <section className="rounded-[22px] bg-surface p-5 shadow-card sm:rounded-[20px] sm:p-6">
+        <h1 className="text-[20px] font-bold tracking-[-0.02em] text-ink sm:text-[24px]">Pengaturan</h1>
+        <p className="mt-1 text-[13px] text-muted">
+          Sesuaikan tampilan, ukuran huruf soal, pengingat alarm, cek update GitHub, dan backup data lokal.
         </p>
       </section>
 
-      {/* Tema & Ukuran Font */}
-      <section className="rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-6">
-        <h2 className="text-base font-bold text-ink">Tampilan & Kenyamanan Baca</h2>
+      {/* Tema & Ukuran Font (Full Capsule Segmented Controls) */}
+      <section className="rounded-[22px] bg-surface p-5 shadow-card sm:rounded-[20px] sm:p-6">
+        <h2 className="text-[16px] font-semibold text-ink">Tampilan &amp; Kenyamanan Baca</h2>
 
-        <div className="mt-4 space-y-4">
+        <div className="mt-4 space-y-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-muted">Tema Tampilan</p>
-            <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Pilih tema tampilan">
+            <p className="text-xs font-semibold uppercase tracking-wide text-subtle">Tema Tampilan</p>
+            <div
+              className="mt-2 inline-flex flex-wrap gap-1.5 rounded-full bg-elevated p-1"
+              role="radiogroup"
+              aria-label="Pilih tema tampilan"
+            >
               {themeOptions.map((opt) => (
                 <button
                   key={opt.value}
@@ -136,10 +140,10 @@ export function PengaturanPage() {
                   role="radio"
                   aria-checked={theme === opt.value}
                   onClick={() => setTheme(opt.value)}
-                  className={`min-h-[44px] rounded-xl border px-4 py-2 text-sm font-semibold transition ${
+                  className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-semibold transition active:scale-[0.97] sm:text-sm ${
                     theme === opt.value
-                      ? 'border-accent bg-accent text-accent-ink'
-                      : 'border-border bg-elevated text-ink hover:border-accent'
+                      ? 'bg-accent text-accent-ink shadow-card'
+                      : 'text-ink hover:text-accent'
                   }`}
                 >
                   {opt.label}
@@ -149,8 +153,12 @@ export function PengaturanPage() {
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-muted">Ukuran Font Soal</p>
-            <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Pilih ukuran font soal">
+            <p className="text-xs font-semibold uppercase tracking-wide text-subtle">Ukuran Font Soal</p>
+            <div
+              className="mt-2 inline-flex flex-wrap gap-1.5 rounded-full bg-elevated p-1"
+              role="radiogroup"
+              aria-label="Pilih ukuran font soal"
+            >
               {fontOptions.map((opt) => (
                 <button
                   key={opt.value}
@@ -158,17 +166,17 @@ export function PengaturanPage() {
                   role="radio"
                   aria-checked={fontSize === opt.value}
                   onClick={() => setFontSize(opt.value)}
-                  className={`min-h-[44px] rounded-xl border px-4 py-2 text-sm font-semibold transition ${
+                  className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-semibold transition active:scale-[0.97] sm:text-sm ${
                     fontSize === opt.value
-                      ? 'border-accent bg-accent text-accent-ink'
-                      : 'border-border bg-elevated text-ink hover:border-accent'
+                      ? 'bg-accent text-accent-ink shadow-card'
+                      : 'text-ink hover:text-accent'
                   }`}
                 >
                   {opt.label}
                 </button>
               ))}
             </div>
-            <p className="question-prose mt-3 rounded-xl border border-border bg-elevated/50 p-3 text-ink">
+            <p className="question-prose mt-3 rounded-[16px] bg-elevated p-3.5 text-ink">
               Pratinjau teks soal: Setiap peserta seleksi SKD CPNS mengerjakan 110 soal dalam waktu 100 menit secara teliti.
             </p>
           </div>
@@ -354,7 +362,7 @@ export function PengaturanPage() {
       </section>
 
       {/* Info Aplikasi & Catatan Resmi */}
-      <section className="rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-6">
+      <section className="rounded-[22px] bg-surface p-5 shadow-card sm:rounded-[20px] sm:p-6">
         <div className="flex items-start gap-2.5">
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
           <div className="min-w-0 space-y-1 text-xs leading-relaxed text-muted">

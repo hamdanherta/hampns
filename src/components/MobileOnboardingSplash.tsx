@@ -61,15 +61,15 @@ export function MobileOnboardingSplash({
       }`}
     >
       {/* Badge versi di atas */}
-      <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-bold tracking-wide text-accent shadow-sm">
+      <div className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1.5 text-xs font-semibold tracking-wide text-accent shadow-card">
         <span>SKD CPNS 2026</span>
-        <span className="text-muted">·</span>
-        <span className="font-mono text-muted">v{APP_VERSION}</span>
+        <span className="text-subtle">·</span>
+        <span className="tabular-nums font-mono text-muted">v{APP_VERSION}</span>
       </div>
 
       {/* Konten utama di tengah */}
       <div className="flex w-full max-w-xs flex-col items-center">
-        <div className="rounded-3xl border border-accent/25 bg-surface p-3.5 shadow-card">
+        <div className="rounded-[26px] bg-surface p-3.5 shadow-card">
           <img
             src={logoSrc}
             alt="Logo HamPNS"
@@ -79,21 +79,21 @@ export function MobileOnboardingSplash({
           />
         </div>
 
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-ink">HamPNS</h1>
-        <p className="mt-1.5 text-sm font-medium text-muted">
+        <h1 className="mt-5 text-[28px] font-bold tracking-[-0.02em] text-ink">HamPNS</h1>
+        <p className="mt-1 text-sm font-medium text-muted">
           Simulasi CAT &amp; Belajar SKD CPNS
         </p>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-card">
             <BookOpen className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             <span>TWK · TIU · TKP</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-card">
             <Grid3X3 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             <span>Matriks &amp; Figural</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-card">
             <WifiOff className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             <span>100% Offline</span>
           </span>

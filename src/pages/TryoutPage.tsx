@@ -279,20 +279,20 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
 
     return (
       <div className="space-y-5">
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-5">
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-surface p-4 shadow-card sm:rounded-[20px] sm:p-5">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-              <ClipboardCheck className="h-6 w-6" aria-hidden="true" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-accent-soft text-accent">
+              <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+              <h1 className="text-[20px] font-bold tracking-[-0.02em] text-ink sm:text-[24px]">
                 Simulasi Tryout CAT SKD CPNS
               </h1>
-              <p className="text-xs text-muted">Soal acak otomatis · Generator TIU & Matriks baru</p>
+              <p className="text-[13px] text-muted">Soal acak otomatis · Generator TIU &amp; Matriks baru</p>
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-elevated px-3 py-1.5 text-xs font-semibold text-muted">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-elevated px-3.5 py-1.5 text-xs font-semibold text-muted">
             <Lock className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
             <span>Materi dikunci selama ujian</span>
           </span>
@@ -352,23 +352,23 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
           </section>
         )}
 
-        {/* Pilihan Tryout Penuh & Mini (Visual Komposisi) */}
+        {/* Pilihan Tryout Penuh & Mini (Clean Ambient Cards + Full Capsule CTAs) */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <article
-            className={`flex flex-col justify-between rounded-2xl border-2 bg-surface p-5 shadow-card transition hover:-translate-y-0.5 ${
-              highlightedMode === 'full' ? 'border-accent' : 'border-border'
+            className={`flex flex-col justify-between rounded-[22px] bg-surface p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift ${
+              highlightedMode === 'full' ? 'ring-2 ring-accent/25' : ''
             }`}
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                  <ClipboardCheck className="h-6 w-6" aria-hidden="true" />
+                <span className="flex h-11 w-11 items-center justify-center rounded-[13px] bg-accent-soft text-accent">
+                  <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div className="flex items-center gap-1.5 font-mono text-xs font-bold">
-                  <span className="rounded-lg bg-elevated px-2.5 py-1 text-ink">
+                <div className="tabular-nums flex items-center gap-1.5 text-xs font-semibold">
+                  <span className="rounded-full bg-elevated px-3 py-1 text-ink">
                     {full.totalQuestions} Soal
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-accent-soft px-2.5 py-1 text-accent">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-3 py-1 text-accent">
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     {full.durationMinutes} mnt
                   </span>
@@ -386,14 +386,14 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
                 tkp={full.subtests.TKP.count}
               />
 
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
-                <span className="rounded-md bg-elevated px-2 py-1 text-muted">
+              <div className="tabular-nums flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                <span className="rounded-full bg-elevated px-2.5 py-1 text-muted">
                   PG TWK {full.subtests.TWK.passingGrade}
                 </span>
-                <span className="rounded-md bg-elevated px-2 py-1 text-muted">
+                <span className="rounded-full bg-elevated px-2.5 py-1 text-muted">
                   PG TIU {full.subtests.TIU.passingGrade}
                 </span>
-                <span className="rounded-md bg-elevated px-2 py-1 text-muted">
+                <span className="rounded-full bg-elevated px-2.5 py-1 text-muted">
                   PG TKP {full.subtests.TKP.passingGrade}
                 </span>
               </div>
@@ -402,7 +402,7 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
             <button
               type="button"
               onClick={() => void startNewTryout('full')}
-              className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-accent-ink transition active:scale-[0.98]"
+              className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover active:scale-[0.98]"
             >
               <Play className="h-4 w-4" aria-hidden="true" />
               <span>Mulai Tryout Penuh</span>
@@ -410,21 +410,21 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
           </article>
 
           <article
-            className={`flex flex-col justify-between rounded-2xl border-2 bg-surface p-5 shadow-card transition hover:-translate-y-0.5 ${
-              highlightedMode === 'mini' ? 'border-accent' : 'border-border'
+            className={`flex flex-col justify-between rounded-[22px] bg-surface p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift ${
+              highlightedMode === 'mini' ? 'ring-2 ring-accent/25' : ''
             }`}
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ok-soft text-ok">
-                  <Timer className="h-6 w-6" aria-hidden="true" />
+                <span className="flex h-11 w-11 items-center justify-center rounded-[13px] bg-elevated text-accent">
+                  <Timer className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div className="flex items-center gap-1.5 font-mono text-xs font-bold">
-                  <span className="rounded-lg bg-elevated px-2.5 py-1 text-ink">
+                <div className="tabular-nums flex items-center gap-1.5 text-xs font-semibold">
+                  <span className="rounded-full bg-elevated px-3 py-1 text-ink">
                     {mini.totalQuestions} Soal
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-ok-soft px-2.5 py-1 text-ok">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-elevated px-3 py-1 text-muted">
+                    <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                     {mini.durationMinutes} mnt
                   </span>
                 </div>
@@ -441,14 +441,14 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
                 tkp={mini.subtests.TKP.count}
               />
 
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
-                <span className="rounded-md bg-elevated px-2 py-1 text-muted">
+              <div className="tabular-nums flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                <span className="rounded-full bg-elevated px-2.5 py-1 text-muted">
                   PG TWK {mini.subtests.TWK.passingGrade}
                 </span>
-                <span className="rounded-md bg-elevated px-2 py-1 text-muted">
+                <span className="rounded-full bg-elevated px-2.5 py-1 text-muted">
                   PG TIU {mini.subtests.TIU.passingGrade}
                 </span>
-                <span className="rounded-md bg-elevated px-2 py-1 text-muted">
+                <span className="rounded-full bg-elevated px-2.5 py-1 text-muted">
                   PG TKP {mini.subtests.TKP.passingGrade}
                 </span>
               </div>
@@ -457,9 +457,9 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
             <button
               type="button"
               onClick={() => void startNewTryout('mini')}
-              className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border-2 border-accent bg-surface px-4 py-2.5 text-sm font-bold text-accent transition hover:bg-accent-soft active:scale-[0.98]"
+              className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-elevated px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-accent-soft hover:text-accent active:scale-[0.98]"
             >
-              <Play className="h-4 w-4" aria-hidden="true" />
+              <Play className="h-4 w-4 text-accent" aria-hidden="true" />
               <span>Mulai Mini Tryout</span>
             </button>
           </article>

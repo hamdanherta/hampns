@@ -39,7 +39,7 @@ export function ProgressRing({
           fill="none"
           stroke="currentColor"
           strokeWidth={strokeWidth}
-          className="text-elevated"
+          className="text-accent-soft"
         />
         <circle
           cx={size / 2}

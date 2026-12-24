@@ -55,27 +55,27 @@ export function QuestionCard({
       return 'border-border bg-surface text-ink opacity-85';
     }
     if (isSelected) {
-      return 'border-accent bg-accent-soft text-ink dark:neon-focus-ring';
+      return 'border-accent bg-accent-soft text-ink';
     }
-    return 'border-border bg-surface text-ink hover:border-accent hover:bg-elevated/60';
+    return 'border-row bg-surface text-ink hover:border-accent/60 hover:bg-elevated/70';
   };
 
   return (
-    <article className="w-full max-w-full min-w-0 rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-6">
+    <article className="w-full max-w-full min-w-0 rounded-[22px] bg-surface p-4 shadow-card sm:rounded-[20px] sm:p-6">
       {/* Header Metadata Soal */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-row pb-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           {questionNumber !== undefined && (
-            <span className="rounded-lg bg-accent px-2.5 py-1 font-mono text-xs font-bold text-accent-ink">
+            <span className="tabular-nums rounded-full bg-accent px-3 py-1 font-mono text-xs font-semibold text-accent-ink">
               No. {questionNumber}
               {totalQuestions !== undefined ? ` / ${totalQuestions}` : ''}
             </span>
           )}
-          <span className="rounded-lg border border-border bg-elevated px-2.5 py-1 text-xs font-bold text-ink">
+          <span className="rounded-full bg-elevated px-3 py-1 text-xs font-semibold text-ink">
             {question.subtest}
           </span>
           <span className="truncate text-xs font-semibold text-muted">{question.category}</span>
-          <span className="rounded-md bg-elevated px-2 py-0.5 text-[11px] font-medium text-muted">
+          <span className="rounded-full bg-elevated px-2.5 py-0.5 text-[11px] font-medium text-muted">
             {SOURCE_LABEL[question.source]}
           </span>
         </div>
@@ -86,10 +86,10 @@ export function QuestionCard({
             onClick={onToggleBookmark}
             aria-label={isBookmarked ? 'Hapus tanda bookmark soal' : 'Tandai soal (bookmark)'}
             aria-pressed={isBookmarked}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] ${
+            className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition active:scale-95 ${
               isBookmarked
-                ? 'border-warn bg-warn-soft text-warn'
-                : 'border-border bg-elevated text-muted hover:text-ink'
+                ? 'bg-warn-soft text-warn'
+                : 'bg-elevated text-muted hover:text-ink'
             }`}
           >
             <Bookmark

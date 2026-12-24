@@ -13,6 +13,7 @@ dev-dist/
 playwright-report/
 test-results/
 tests/screenshots/
+screenshots/
 
 # Android Gradle build cache
 android/.gradle/

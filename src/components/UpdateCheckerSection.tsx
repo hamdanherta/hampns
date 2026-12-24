@@ -139,11 +139,11 @@ export function UpdateCheckerSection({ fetcher }: UpdateCheckerSectionProps) {
   return (
     <section
       aria-label="Cek pembaruan aplikasi dari GitHub"
-      className="rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-6"
+      className="rounded-[22px] bg-surface p-5 shadow-card sm:rounded-[20px] sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-accent-soft text-accent">
             {windowsDesktop ? (
               <Monitor className="h-5 w-5" aria-hidden="true" />
             ) : (
@@ -151,8 +151,8 @@ export function UpdateCheckerSection({ fetcher }: UpdateCheckerSectionProps) {
             )}
           </span>
           <div className="min-w-0">
-            <h2 className="text-base font-bold text-ink">Cek Update Aplikasi (GitHub)</h2>
-            <p className="font-mono text-xs text-muted">
+            <h2 className="text-[16px] font-semibold text-ink">Cek Update Aplikasi (GitHub)</h2>
+            <p className="tabular-nums font-mono text-xs text-muted">
               v{APP_VERSION} · {platformLabel}
             </p>
           </div>
@@ -162,7 +162,7 @@ export function UpdateCheckerSection({ fetcher }: UpdateCheckerSectionProps) {
           type="button"
           disabled={checking || downloading}
           onClick={() => void handleCheckUpdate()}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition active:scale-[0.98] disabled:opacity-60"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-xs font-semibold text-accent-ink transition hover:bg-accent-hover active:scale-95 disabled:opacity-60 sm:text-sm"
         >
           <RefreshCw className={`h-4 w-4 ${checking ? 'animate-spin' : ''}`} aria-hidden="true" />
           <span>{checking ? 'Memeriksa...' : 'Cek Update Sekarang'}</span>
@@ -221,7 +221,7 @@ export function UpdateCheckerSection({ fetcher }: UpdateCheckerSectionProps) {
                     type="button"
                     disabled={downloading}
                     onClick={() => void handleDownloadAndInstall()}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition active:scale-[0.98] disabled:opacity-60"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover active:scale-95 disabled:opacity-60"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     <span>{downloading ? `Mengunduh (${downloadPercent}%)...` : primaryInstallLabel()}</span>

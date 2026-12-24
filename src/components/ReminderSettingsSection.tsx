@@ -128,7 +128,7 @@ export function ReminderSettingsSection() {
   return (
     <section
       aria-label="Pengaturan pengingat dan alarm belajar"
-      className="rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-6"
+      className="rounded-[22px] bg-surface p-5 shadow-card sm:rounded-[20px] sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
@@ -148,10 +148,10 @@ export function ReminderSettingsSection() {
           role="switch"
           aria-checked={globalEnabled}
           onClick={() => void setGlobalEnabled(!globalEnabled)}
-          className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+          className={`inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition active:scale-95 ${
             globalEnabled
-              ? 'border-accent bg-accent text-accent-ink'
-              : 'border-border bg-elevated text-muted'
+              ? 'bg-accent text-accent-ink'
+              : 'bg-elevated text-muted'
           }`}
         >
           <span>{globalEnabled ? 'Pengingat Aktif' : 'Pengingat Nonaktif'}</span>
@@ -163,7 +163,7 @@ export function ReminderSettingsSection() {
         <button
           type="button"
           onClick={() => void handleRequestPermission()}
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-border bg-elevated px-3 py-2 text-xs font-semibold text-ink hover:border-accent"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-elevated px-4 py-2 text-xs font-semibold text-ink transition hover:bg-accent-soft hover:text-accent active:scale-95"
         >
           <Bell className="h-4 w-4 text-accent" aria-hidden="true" />
           <span>
@@ -174,7 +174,7 @@ export function ReminderSettingsSection() {
         <button
           type="button"
           onClick={handleTestAlarmModal}
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-accent bg-accent-soft px-3 py-2 text-xs font-bold text-accent"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-accent-soft px-4 py-2 text-xs font-semibold text-accent transition active:scale-95"
         >
           <BellRing className="h-4 w-4" aria-hidden="true" />
           <span>Tes Alarm Modal</span>
@@ -183,9 +183,9 @@ export function ReminderSettingsSection() {
         <button
           type="button"
           onClick={handleTestNotification}
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-border bg-elevated px-3 py-2 text-xs font-semibold text-ink hover:border-accent"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-elevated px-4 py-2 text-xs font-semibold text-ink transition hover:bg-accent-soft hover:text-accent active:scale-95"
         >
-          <Volume2 className="h-4 w-4 text-ok" aria-hidden="true" />
+          <Volume2 className="h-4 w-4 text-accent" aria-hidden="true" />
           <span>Tes Notifikasi Biasa</span>
         </button>
       </div>
@@ -372,7 +372,7 @@ export function ReminderSettingsSection() {
 
         <button
           type="submit"
-          className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-accent-ink transition active:scale-[0.98]"
+          className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover active:scale-[0.98]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Simpan Jadwal Pengingat</span>

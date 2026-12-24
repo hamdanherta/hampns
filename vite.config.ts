@@ -16,7 +16,7 @@ export default defineConfig({
         name: 'HamPNS: Simulasi CAT & Belajar SKD CPNS',
         short_name: 'HamPNS',
         description: 'Aplikasi latihan dan simulasi tryout SKD CPNS (TWK, TIU, TKP) offline-first.',
-        theme_color: '#2E7DFC',
+        theme_color: '#0B57D0',
         background_color: '#0B0F1A',
         display: 'standalone',
         orientation: 'portrait-primary',

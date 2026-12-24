@@ -31,7 +31,7 @@ export function applyThemeToDom(pref: ThemePreference): boolean {
     document.documentElement.classList.toggle('dark', isDark);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', isDark ? '#0B0F1A' : '#2E7DFC');
+      meta.setAttribute('content', isDark ? '#0B0F1A' : '#0B57D0');
     }
   }
   return isDark;

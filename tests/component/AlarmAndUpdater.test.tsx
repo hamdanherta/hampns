@@ -44,15 +44,15 @@ describe('Komponen Alarm Modal, Pengaturan Pengingat, dan Cek Update GitHub', ()
       ok: true,
       status: 200,
       json: async () => ({
-        tag_name: 'v1.3.0',
-        name: 'HamPNS v1.3.0',
+        tag_name: 'v9.0.0',
+        name: 'HamPNS v9.0.0',
         body: 'Update soal terbaru.',
-        html_url: 'https://github.com/hamdanherta/hampns/releases/tag/v1.3.0',
+        html_url: 'https://github.com/hamdanherta/hampns/releases/tag/v9.0.0',
         assets: [
           {
-            name: 'HamPNS-v1.3.0.apk',
+            name: 'HamPNS-v9.0.0.apk',
             browser_download_url:
-              'https://github.com/hamdanherta/hampns/releases/download/v1.3.0/HamPNS-v1.3.0.apk',
+              'https://github.com/hamdanherta/hampns/releases/download/v9.0.0/HamPNS-v9.0.0.apk',
             size: 6_291_456,
           },
         ],
@@ -63,7 +63,7 @@ describe('Komponen Alarm Modal, Pengaturan Pengingat, dan Cek Update GitHub', ()
 
     await user.click(screen.getByRole('button', { name: /cek update sekarang/i }));
     expect(
-      await screen.findByRole('button', { name: /download & install apk v1\.3\.0/i }),
+      await screen.findByRole('button', { name: /download & install apk v9\.0\.0/i }),
     ).toBeInTheDocument();
   });
 

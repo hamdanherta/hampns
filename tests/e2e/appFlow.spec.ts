@@ -330,24 +330,26 @@ test.describe('HamPNS E2E Lengkap (Bagian 10.3)', () => {
     const naturalWidth = await logoImg.evaluate((el) => (el as HTMLImageElement).naturalWidth);
     expect(naturalWidth).toBeGreaterThan(0);
 
-    // Pada mobile, pastikan navbar bawah solid tanpa blur dan hanya punya 4 menu (Utama, Belajar, Tryout, Atur)
+    // Pada mobile, pastikan bottom dock solid tanpa blur dan hanya punya 4 menu (Utama, Belajar, Tryout, Atur)
     const vp = page.viewportSize();
     if (vp && vp.width < 1024) {
       const mobileNav = page.getByRole('navigation', { name: /navigasi bawah mobile/i });
       await expect(mobileNav).toBeVisible();
       const navLinks = mobileNav.getByRole('link');
       await expect(navLinks).toHaveCount(4);
-      const navTexts = await navLinks.allInnerTexts();
-      expect(navTexts.map((t) => t.trim())).toEqual(['Utama', 'Belajar', 'Tryout', 'Atur']);
+      const navLabels = await navLinks.evaluateAll((els) =>
+        els.map((el) => el.getAttribute('aria-label') || ''),
+      );
+      expect(navLabels).toEqual(['Beranda', 'Mode Belajar', 'Tryout CAT', 'Pengaturan']);
       const navBlur = await mobileNav.evaluate((el) => getComputedStyle(el).backdropFilter);
       expect(navBlur).toBe('none');
     }
 
-    // Cek CSS variable accent #2e7dfc
+    // Cek CSS variable accent biru Royal Cobalt (#0b57d0 pada mode terang)
     const accentVar = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().toLowerCase(),
     );
-    expect(accentVar).toBe('#2e7dfc');
+    expect(accentVar).toBe('#0b57d0');
 
     // Buka Pengaturan -> uji Pengingat & Alarm Modal di tengah layar
     await page.goto('/pengaturan');

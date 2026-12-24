@@ -95,17 +95,17 @@ export function RiwayatPage() {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-5">
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-surface p-4 shadow-card sm:rounded-[20px] sm:p-5">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warn-soft text-warn">
-            <History className="h-6 w-6" aria-hidden="true" />
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-accent-soft text-accent">
+            <History className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
-              Riwayat & Statistik Tryout
+            <h1 className="text-[20px] font-bold tracking-[-0.02em] text-ink sm:text-[24px]">
+              Riwayat &amp; Statistik Tryout
             </h1>
-            <p className="text-xs text-muted">
-              {attempts.length} sesi selesai · Grafik & akurasi per topik
+            <p className="tabular-nums text-[13px] text-muted">
+              {attempts.length} sesi selesai · Grafik &amp; akurasi per topik
             </p>
           </div>
         </div>
@@ -114,7 +114,7 @@ export function RiwayatPage() {
           <button
             type="button"
             onClick={() => setDeleteTarget('ALL')}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-danger bg-danger-soft px-3.5 py-2 text-xs font-semibold text-danger"
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-danger-soft px-4 py-2 text-xs font-semibold text-danger transition active:scale-95"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
             <span>Hapus Semua Riwayat</span>
@@ -124,8 +124,8 @@ export function RiwayatPage() {
 
       {/* Grafik Progres */}
       {chartData.length > 0 && (
-        <section className="rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-6">
-          <h2 className="text-base font-bold text-ink">Grafik Perkembangan Skor Subtes</h2>
+        <section className="rounded-[22px] bg-surface p-4 shadow-card sm:rounded-[20px] sm:p-6">
+          <h2 className="text-[16px] font-semibold text-ink">Grafik Perkembangan Skor Subtes</h2>
           <div className="mt-3 h-64 w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 8, right: 16, left: -12, bottom: 4 }}>
@@ -136,11 +136,11 @@ export function RiwayatPage() {
                   contentStyle={{
                     backgroundColor: isDark ? '#121827' : '#FFFFFF',
                     borderColor: gridColor,
-                    borderRadius: '12px',
-                    color: isDark ? '#F1F5F9' : '#0F172A',
+                    borderRadius: '14px',
+                    color: isDark ? '#F1F5F9' : '#0F1D3A',
                   }}
                 />
-                <Line type="monotone" dataKey="Total" stroke="#2E7DFC" strokeWidth={3} />
+                <Line type="monotone" dataKey="Total" stroke="#0B57D0" strokeWidth={3} />
                 <Line type="monotone" dataKey="TWK" stroke="#F59E0B" strokeWidth={2} />
                 <Line type="monotone" dataKey="TIU" stroke="#EC4899" strokeWidth={2} />
                 <Line type="monotone" dataKey="TKP" stroke={isDark ? '#A3E635' : '#0B6E4F'} strokeWidth={2} />

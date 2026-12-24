@@ -226,17 +226,17 @@ export function BelajarPage() {
 
     return (
       <div className="space-y-5">
-        <section className="rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-5">
+        <section className="rounded-[22px] bg-surface p-4 shadow-card sm:rounded-[20px] sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                <BookOpen className="h-6 w-6" aria-hidden="true" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-accent-soft text-accent">
+                <BookOpen className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                <h1 className="text-[20px] font-bold tracking-[-0.02em] text-ink sm:text-[24px]">
                   Mode Belajar Per Kategori
                 </h1>
-                <p className="text-xs text-muted">Tanpa timer · Langsung pembahasan</p>
+                <p className="text-[13px] text-muted">Tanpa timer · Langsung pembahasan</p>
               </div>
             </div>
           </div>
@@ -246,20 +246,20 @@ export function BelajarPage() {
             <button
               type="button"
               onClick={() => navigate('/belajar/bookmark')}
-              className="flex min-h-[56px] items-center justify-between gap-3 rounded-xl border border-border bg-elevated/70 px-3.5 py-2.5 text-left transition hover:border-warn active:scale-[0.99]"
+              className="flex min-h-[58px] items-center justify-between gap-3 rounded-[16px] bg-elevated px-3.5 py-2.5 text-left transition hover:bg-accent-soft/60 active:scale-[0.98]"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-warn-soft text-warn">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-surface text-accent shadow-card">
                   <Bookmark className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <span className="block truncate text-sm font-bold text-ink">
+                  <span className="block truncate text-sm font-semibold text-ink">
                     Soal Ditandai (Bookmark)
                   </span>
                   <span className="block truncate text-xs text-muted">Ulang soal pilihan</span>
                 </div>
               </div>
-              <span className="shrink-0 rounded-lg bg-surface px-2.5 py-1 font-mono text-xs font-bold text-ink">
+              <span className="tabular-nums shrink-0 rounded-full bg-surface px-3 py-1 text-xs font-bold text-ink shadow-card">
                 {bookmarkCount}
               </span>
             </button>
@@ -267,26 +267,26 @@ export function BelajarPage() {
             <button
               type="button"
               onClick={() => navigate('/belajar/pernah-salah')}
-              className="flex min-h-[56px] items-center justify-between gap-3 rounded-xl border border-border bg-elevated/70 px-3.5 py-2.5 text-left transition hover:border-danger active:scale-[0.99]"
+              className="flex min-h-[58px] items-center justify-between gap-3 rounded-[16px] bg-elevated px-3.5 py-2.5 text-left transition hover:bg-danger-soft/60 active:scale-[0.98]"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-danger-soft text-danger">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-surface text-danger shadow-card">
                   <RotateCcw className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <span className="block truncate text-sm font-bold text-ink">
+                  <span className="block truncate text-sm font-semibold text-ink">
                     Soal Pernah Salah
                   </span>
                   <span className="block truncate text-xs text-muted">Perbaiki kelemahan</span>
                 </div>
               </div>
-              <span className="shrink-0 rounded-lg bg-surface px-2.5 py-1 font-mono text-xs font-bold text-ink">
+              <span className="tabular-nums shrink-0 rounded-full bg-surface px-3 py-1 text-xs font-bold text-ink shadow-card">
                 {wrongCount}
               </span>
             </button>
           </div>
 
-          {/* Filter Subtes Visual */}
+          {/* Filter Subtes Visual (Full Capsule) */}
           <div className="mt-4 flex flex-wrap gap-1.5" role="tablist" aria-label="Filter subtes belajar">
             {['ALL', ...CATEGORY_GROUPS].map((grp) => {
               const active = groupFilter === grp;
@@ -297,10 +297,10 @@ export function BelajarPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setGroupFilter(grp)}
-                  className={`min-h-[38px] rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                  className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-semibold transition active:scale-[0.97] ${
                     active
-                      ? 'border-accent bg-accent text-accent-ink'
-                      : 'border-border bg-elevated text-ink hover:border-accent'
+                      ? 'bg-accent text-accent-ink'
+                      : 'bg-elevated text-ink hover:bg-accent-soft hover:text-accent'
                   }`}
                 >
                   {grp === 'ALL' ? 'Semua (21)' : grp}
@@ -314,9 +314,9 @@ export function BelajarPage() {
           const items = CATEGORIES.filter((c) => c.group === group);
           return (
             <section key={group} className="space-y-2.5">
-              <div className="flex items-center justify-between gap-2 px-0.5">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-muted">{group}</h2>
-                <span className="font-mono text-xs text-muted">{items.length} topik</span>
+              <div className="flex items-center justify-between gap-2 px-1">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-subtle">{group}</h2>
+                <span className="tabular-nums text-xs font-medium text-subtle">{items.length} topik</span>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((cat) => {
@@ -328,25 +328,25 @@ export function BelajarPage() {
                       key={cat.slug}
                       type="button"
                       onClick={() => navigate(`/belajar/${cat.slug}`)}
-                      className="flex min-h-[72px] items-center gap-3.5 rounded-2xl border border-border bg-surface p-3.5 text-left shadow-card transition hover:-translate-y-0.5 hover:border-accent active:scale-[0.99]"
+                      className="flex min-h-[74px] items-center gap-3.5 rounded-[20px] bg-surface p-4 text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98]"
                     >
                       <span
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${style.iconBg}`}
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] ${style.iconBg}`}
                       >
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <span className="block break-words text-sm font-bold text-ink">
+                        <span className="block break-words text-[14px] font-semibold text-ink">
                           {cat.name}
                         </span>
                         <div className="mt-1 flex items-center gap-1.5">
                           {cat.generatorKey ? (
-                            <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-bold text-accent">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-semibold text-accent">
                               <InfinityIcon className="h-3 w-3" aria-hidden="true" />
-                              <span>Acak</span>
+                              <span>Generator Acak</span>
                             </span>
                           ) : (
-                            <span className="rounded-md bg-elevated px-2 py-0.5 font-mono text-[11px] font-semibold text-muted">
+                            <span className="tabular-nums rounded-full bg-elevated px-2.5 py-0.5 text-[11px] font-medium text-muted">
                               {staticCount} soal
                             </span>
                           )}
@@ -379,7 +379,7 @@ export function BelajarPage() {
         <button
           type="button"
           onClick={() => navigate('/belajar')}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold text-ink hover:border-accent"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-surface px-4 py-2 text-sm font-semibold text-ink shadow-card transition hover:bg-elevated active:scale-95"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Pilih Kategori</span>
@@ -389,7 +389,7 @@ export function BelajarPage() {
           <button
             type="button"
             onClick={() => void handleOpenMateri(currentMateriSlug)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-accent bg-accent-soft px-3.5 py-2 text-sm font-semibold text-accent transition active:scale-[0.98]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent transition active:scale-95"
           >
             <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Lihat Rangkuman</span>
@@ -445,7 +445,7 @@ export function BelajarPage() {
               <button
                 type="button"
                 onClick={() => setRevealed(true)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-accent"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-semibold text-ink shadow-card transition hover:bg-elevated active:scale-95"
               >
                 <Eye className="h-4 w-4" aria-hidden="true" />
                 <span>Intip Pembahasan</span>
@@ -459,7 +459,7 @@ export function BelajarPage() {
             <button
               type="button"
               onClick={() => void handleNextQuestion()}
-              className="ml-auto inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition active:scale-[0.98]"
+              className="ml-auto inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover active:scale-95"
             >
               <span>Soal Berikutnya</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

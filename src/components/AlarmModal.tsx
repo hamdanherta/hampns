@@ -39,23 +39,23 @@ export function AlarmModal() {
       aria-describedby="alarm-modal-desc"
       className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-md overflow-hidden rounded-3xl border-2 border-accent bg-surface p-6 text-center shadow-lift dark:neon-focus-ring">
+      <div className="w-full max-w-md overflow-hidden rounded-[26px] bg-surface p-6 text-center shadow-lift">
         <div className="flex justify-end">
           <button
             type="button"
             onClick={dismissActiveAlarm}
             aria-label="Matikan dan tutup alarm"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-elevated text-ink hover:border-accent"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-elevated text-ink transition hover:bg-accent-soft hover:text-accent active:scale-95"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-accent-ink shadow-card">
-          <BellRing className="h-8 w-8" aria-hidden="true" />
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent text-accent-ink shadow-lift">
+          <BellRing className="h-7 w-7" aria-hidden="true" />
         </div>
 
-        <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 font-mono text-xs font-bold text-accent">
+        <div className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3.5 py-1 font-mono text-xs font-semibold text-accent">
           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{activeAlarm.time}</span>
           <span>·</span>
@@ -66,7 +66,7 @@ export function AlarmModal() {
         <h2 id="alarm-modal-title" className="mt-3 text-xl font-bold tracking-tight text-ink">
           {activeAlarm.title}
         </h2>
-        <p id="alarm-modal-desc" className="mt-2 text-sm leading-relaxed text-muted">
+        <p id="alarm-modal-desc" className="mt-1.5 text-sm leading-relaxed text-muted">
           {activeAlarm.message}
         </p>
 
@@ -74,7 +74,7 @@ export function AlarmModal() {
           <button
             type="button"
             onClick={handleStartStudy}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-accent-ink shadow-card transition active:scale-[0.98]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink shadow-lift transition hover:bg-accent-hover active:scale-[0.98]"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             <span>Mulai Belajar Sekarang</span>
@@ -84,14 +84,14 @@ export function AlarmModal() {
             <button
               type="button"
               onClick={() => snoozeActiveAlarm(5)}
-              className="min-h-[44px] rounded-xl border border-border bg-elevated px-3 py-2 text-sm font-semibold text-ink transition hover:border-accent"
+              className="min-h-[44px] rounded-full bg-elevated px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-accent-soft hover:text-accent active:scale-95"
             >
               Tunda 5 Menit
             </button>
             <button
               type="button"
               onClick={dismissActiveAlarm}
-              className="min-h-[44px] rounded-xl border border-danger bg-danger-soft px-3 py-2 text-sm font-semibold text-danger transition"
+              className="min-h-[44px] rounded-full bg-danger-soft px-3.5 py-2 text-sm font-semibold text-danger transition active:scale-95"
             >
               Matikan Alarm
             </button>
