@@ -4,6 +4,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { AppShell } from './components/AppShell';
 import { MobileOnboardingSplash } from './components/MobileOnboardingSplash';
 import { ReminderManager } from './components/ReminderManager';
+import { repo } from './db/repository';
 import { useThemeStore } from './hooks/useTheme';
 import { DashboardPage } from './pages/DashboardPage';
 import { BelajarPage } from './pages/BelajarPage';
@@ -19,6 +20,10 @@ export function App() {
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [updateRunner, setUpdateRunner] = useState<(() => Promise<void>) | null>(null);
   const [examFullscreen, setExamFullscreen] = useState(false);
+
+  useEffect(() => {
+    void repo.pruneExpiredDailyParticipants();
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-color-scheme: dark)');

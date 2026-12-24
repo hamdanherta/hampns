@@ -152,6 +152,7 @@ export function HasilPage() {
         total={score.total}
         maxTotal={score.maxTotal}
         modeLabel={cfg.label}
+        participantName={attempt.participantName}
         subtests={subtestCards}
       />
 

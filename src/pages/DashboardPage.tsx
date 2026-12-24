@@ -23,6 +23,7 @@ import { APP_DEVELOPER, SKD_CONFIG } from '../config/skdConfig';
 import { MATERI_LIST } from '../data/materi';
 import { repo } from '../db/repository';
 import type { Attempt } from '../types';
+import { DailyMotivationCard } from '../components/DailyMotivationCard';
 import { EmptyTrendGraphic, ProgressRing } from '../components/VisualMotifs';
 
 export function DashboardPage() {
@@ -157,6 +158,9 @@ export function DashboardPage() {
               </Link>
             </div>
           </header>
+
+          {/* Kartu Motivasi Hari Ini (Biru Beranimasi) */}
+          <DailyMotivationCard />
 
           {/* Action Toolbar Row */}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -555,6 +559,9 @@ export function DashboardPage() {
             <span className="block text-[24px] font-bold">HamPNS</span>
           </h1>
         </div>
+
+        {/* Kartu Motivasi Hari Ini (Biru Beranimasi - Mobile) */}
+        <DailyMotivationCard />
 
         {/* Hero Progress Card (Thick Capsule Progress Bar + Paired Capsule CTAs) */}
         <section className="rounded-[24px] bg-surface p-4 shadow-card">

@@ -12,15 +12,22 @@ import {
   Play,
   Timer,
   Trash2,
+  User,
 } from 'lucide-react';
 import { SKD_CONFIG } from '../config/skdConfig';
 import { repo } from '../db/repository';
+import {
+  formatParticipantDisplayName,
+  getTodayDayKey,
+  normalizeParticipantName,
+} from '../engine/dailyLeaderboard';
 import { buildTryoutQuestions } from '../engine/examBuilder';
 import { calculateAttemptScore } from '../engine/scoring';
 import { formatClock } from '../engine/timer';
 import { useExamTimer } from '../hooks/useExamTimer';
 import { useToastStore } from '../hooks/useToast';
 import type { Attempt, OptionId, TryoutMode } from '../types';
+import { DailyLeaderboardSection } from '../components/DailyLeaderboardSection';
 import { FinishConfirmDialog } from '../components/FinishConfirmDialog';
 import { NavPanel } from '../components/NavPanel';
 import { QuestionCard } from '../components/QuestionCard';
@@ -43,6 +50,10 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState(true);
+  const [nameModalMode, setNameModalMode] = useState<TryoutMode | null>(null);
+  const [participantInput, setParticipantInput] = useState('');
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [todayNames, setTodayNames] = useState<string[]>([]);
 
   const submittingRef = useRef(false);
   const lastSavedTickRef = useRef(0);
@@ -51,10 +62,16 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
 
   useEffect(() => {
     let mounted = true;
-    void Promise.all([repo.getInProgressAttempt(), repo.listBookmarks()]).then(([inProg, bms]) => {
+    void Promise.all([
+      repo.getInProgressAttempt(),
+      repo.listBookmarks(),
+      repo.listTodayParticipants(),
+    ]).then(([inProg, bms, daily]) => {
       if (!mounted) return;
       if (inProg) setPendingAttempt(inProg);
       setBookmarkedIds(new Set(bms.map((b) => b.questionId)));
+      const uniqueNames = Array.from(new Set(daily.map((d) => d.participantName)));
+      setTodayNames(uniqueNames);
       setIsLoading(false);
     });
     return () => {
@@ -73,16 +90,35 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
       if (!current || submittingRef.current) return;
       submittingRef.current = true;
 
+      const now = Date.now();
       const score = calculateAttemptScore(current.mode, current.questions, current.answers);
       const completed: Attempt = {
         ...current,
         status: 'completed',
-        endedAt: Date.now(),
+        endedAt: now,
         remainingMs: isTimeout ? 0 : current.remainingMs ?? 0,
         score,
       };
 
       await repo.saveAttempt(completed);
+
+      // Catat ke klasemen & grafik harian (otomatis reset tiap 24 jam / ganti hari).
+      const displayName = formatParticipantDisplayName(current.participantName || 'Peserta');
+      await repo.recordDailyParticipant({
+        id: `daily-${completed.id}`,
+        attemptId: completed.id,
+        participantName: displayName,
+        normalizedName: normalizeParticipantName(displayName),
+        mode: completed.mode,
+        twk: score.twk,
+        tiu: score.tiu,
+        tkp: score.tkp,
+        total: score.total,
+        maxTotal: score.maxTotal,
+        passed: score.passed,
+        recordedAt: now,
+        dayKey: current.dayKey ?? getTodayDayKey(now),
+      });
 
       // Rekam statistik per soal untuk Smart Randomizer dan Latihan Soal Pernah Salah.
       await Promise.all(
@@ -136,7 +172,18 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
     },
   });
 
-  const startNewTryout = async (mode: TryoutMode) => {
+  const openNameModal = (mode: TryoutMode) => {
+    setNameError(null);
+    setNameModalMode(mode);
+  };
+
+  const startNewTryout = async (mode: TryoutMode, rawName: string) => {
+    const cleanName = formatParticipantDisplayName(rawName);
+    if (!cleanName) {
+      setNameError('Masukkan nama peserta terlebih dahulu sebelum memulai tryout.');
+      return;
+    }
+
     submittingRef.current = false;
     const [statsMap, customQs] = await Promise.all([
       repo.getQuestionStatsMap(),
@@ -147,11 +194,14 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
     const answers: Record<string, OptionId | null> = {};
     for (const q of questions) answers[q.id] = null;
 
+    const startedAt = Date.now();
     const newAttempt: Attempt = {
-      id: `att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: `att-${startedAt}-${Math.random().toString(36).slice(2, 6)}`,
       mode,
       status: 'in_progress',
-      startedAt: Date.now(),
+      participantName: cleanName,
+      dayKey: getTodayDayKey(startedAt),
+      startedAt,
       durationMs: cfg.durationMs,
       remainingMs: cfg.durationMs,
       questions,
@@ -161,6 +211,8 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
     };
 
     await repo.saveAttempt(newAttempt);
+    setNameModalMode(null);
+    setNameError(null);
     setPendingAttempt(null);
     setCurrentIndex(0);
     setActiveAttempt(newAttempt);
@@ -401,7 +453,7 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
 
             <button
               type="button"
-              onClick={() => void startNewTryout('full')}
+              onClick={() => openNameModal('full')}
               className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover active:scale-[0.98]"
             >
               <Play className="h-4 w-4" aria-hidden="true" />
@@ -456,7 +508,7 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
 
             <button
               type="button"
-              onClick={() => void startNewTryout('mini')}
+              onClick={() => openNameModal('mini')}
               className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-elevated px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-accent-soft hover:text-accent active:scale-[0.98]"
             >
               <Play className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -464,6 +516,108 @@ export function TryoutPage({ onExamActiveChange }: TryoutPageProps) {
             </button>
           </article>
         </div>
+
+        {/* Klasemen & Grafik Peserta Hari Ini */}
+        <DailyLeaderboardSection />
+
+        {/* Modal Masukkan Nama Peserta Sebelum Tryout */}
+        {nameModalMode && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="participant-name-title"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+            onClick={() => setNameModalMode(null)}
+          >
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void startNewTryout(nameModalMode, participantInput);
+              }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-3xl border border-border bg-surface p-5 shadow-lift sm:p-6"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+                  <User className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h2 id="participant-name-title" className="text-base font-bold text-ink sm:text-lg">
+                    Masukkan Nama Peserta
+                  </h2>
+                  <p className="text-xs text-muted">
+                    {SKD_CONFIG[nameModalMode].label} · Tercatat di klasemen hari ini (reset tiap ganti hari)
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <label
+                  htmlFor="tryout-participant-name"
+                  className="block text-xs font-semibold text-muted"
+                >
+                  Nama Lengkap / Panggilan
+                </label>
+                <input
+                  id="tryout-participant-name"
+                  type="text"
+                  autoFocus
+                  maxLength={40}
+                  value={participantInput}
+                  onChange={(e) => {
+                    setParticipantInput(e.target.value);
+                    if (nameError) setNameError(null);
+                  }}
+                  placeholder="Contoh: Budi Santoso"
+                  className="mt-1.5 min-h-[46px] w-full rounded-2xl border border-border bg-canvas px-4 py-2.5 text-sm font-semibold text-ink focus:border-accent focus:outline-none"
+                />
+                {nameError && (
+                  <p role="alert" className="mt-1.5 text-xs font-semibold text-danger">
+                    {nameError}
+                  </p>
+                )}
+              </div>
+
+              {todayNames.length > 0 && (
+                <div className="mt-3">
+                  <p className="text-[11px] font-semibold text-subtle">Pilih cepat peserta hari ini:</p>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {todayNames.slice(0, 6).map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => {
+                          setParticipantInput(n);
+                          setNameError(null);
+                        }}
+                        className="rounded-full bg-elevated px-3 py-1 text-xs font-semibold text-ink transition hover:bg-accent-soft hover:text-accent"
+                      >
+                        {n}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-5 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setNameModalMode(null)}
+                  className="min-h-[44px] rounded-full border border-border bg-elevated px-4 py-2 text-sm font-semibold text-ink"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-ink transition hover:bg-accent-hover"
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  <span>Mulai Ujian</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
       </div>
     );
   }

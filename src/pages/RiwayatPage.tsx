@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Eye, History, Trash2, XCircle } from 'lucide-react';
+import { CheckCircle2, Eye, History, Trash2, User, XCircle } from 'lucide-react';
 import {
   CartesianGrid,
   Line,
@@ -15,6 +15,7 @@ import { repo } from '../db/repository';
 import { useThemeStore } from '../hooks/useTheme';
 import { useToastStore } from '../hooks/useToast';
 import type { Attempt, QuestionStat } from '../types';
+import { DailyLeaderboardSection } from '../components/DailyLeaderboardSection';
 import { EmptyTrendGraphic } from '../components/VisualMotifs';
 
 export function RiwayatPage() {
@@ -122,6 +123,9 @@ export function RiwayatPage() {
         )}
       </section>
 
+      {/* Klasemen, Grafik Perbandingan & Tren Per Peserta Hari Ini */}
+      <DailyLeaderboardSection />
+
       {/* Grafik Progres */}
       {chartData.length > 0 && (
         <section className="rounded-[22px] bg-surface p-4 shadow-card sm:rounded-[20px] sm:p-6">
@@ -188,6 +192,12 @@ export function RiwayatPage() {
                         <span className="rounded-md bg-elevated px-2 py-0.5 text-xs font-bold text-ink">
                           {SKD_CONFIG[att.mode].label}
                         </span>
+                        {att.participantName && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 text-xs font-bold text-accent">
+                            <User className="h-3 w-3" aria-hidden="true" />
+                            <span>{att.participantName}</span>
+                          </span>
+                        )}
                         {s && (
                           <span
                             className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-bold ${

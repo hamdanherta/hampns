@@ -1,6 +1,5 @@
 import { SKD_CONFIG } from '../config/skdConfig';
-import { TKP_BANK, TWK_BANK } from '../data';
-import { TIU_VERBAL_BANK } from '../data/tiuVerbal';
+import { TIU_VERBAL_ALL, TKP_BANK, TWK_BANK } from '../data';
 import { generateQuestionByKey, type GeneratorKey } from '../generators';
 import type { Question, QuestionStat, TryoutMode } from '../types';
 import { selectPrioritizedQuestions } from './randomizer';
@@ -87,7 +86,7 @@ export function buildTryoutQuestions(
 
   const verbalCount = Math.max(0, tiuTarget - tiuPlan.length);
   const tiuVerbal = selectPrioritizedQuestions(
-    [...TIU_VERBAL_BANK, ...customTiu],
+    [...TIU_VERBAL_ALL, ...customTiu],
     verbalCount,
     statsMap,
     `${baseSeed}-tiu-verbal`,

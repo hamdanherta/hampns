@@ -84,15 +84,15 @@ describe('Komponen Alarm Modal, Pengaturan Pengingat, dan Cek Update GitHub', ()
         ok: true,
         status: 200,
         json: async () => ({
-          tag_name: 'v1.5.0',
-          name: 'HamPNS v1.5.0',
+          tag_name: 'v9.9.0',
+          name: 'HamPNS v9.9.0',
           body: 'Update desktop & mobile.',
-          html_url: 'https://github.com/hamdanherta/hampns/releases/tag/v1.5.0',
+          html_url: 'https://github.com/hamdanherta/hampns/releases/tag/v9.9.0',
           assets: [
             {
-              name: 'HamPNS-Setup-v1.5.0.exe',
+              name: 'HamPNS-Setup-v9.9.0.exe',
               browser_download_url:
-                'https://github.com/hamdanherta/hampns/releases/download/v1.5.0/HamPNS-Setup-v1.5.0.exe',
+                'https://github.com/hamdanherta/hampns/releases/download/v9.9.0/HamPNS-Setup-v9.9.0.exe',
               size: 83_886_080,
             },
           ],
@@ -103,12 +103,12 @@ describe('Komponen Alarm Modal, Pengaturan Pengingat, dan Cek Update GitHub', ()
       expect(screen.getByText(/windows desktop \(\.exe\) offline/i)).toBeInTheDocument();
 
       await user.click(screen.getByRole('button', { name: /cek update sekarang/i }));
-      const btn = await screen.findByRole('button', { name: /download & install windows v1\.5\.0/i });
+      const btn = await screen.findByRole('button', { name: /download & install windows v9\.9\.0/i });
       await user.click(btn);
 
       expect(downloadMock).toHaveBeenCalledWith(
-        'https://github.com/hamdanherta/hampns/releases/download/v1.5.0/HamPNS-Setup-v1.5.0.exe',
-        'HamPNS-Setup-v1.5.0.exe',
+        'https://github.com/hamdanherta/hampns/releases/download/v9.9.0/HamPNS-Setup-v9.9.0.exe',
+        'HamPNS-Setup-v9.9.0.exe',
       );
     } finally {
       delete (window as unknown as { hampnsDesktop?: unknown }).hampnsDesktop;

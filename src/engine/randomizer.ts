@@ -35,8 +35,10 @@ export function shuffleQuestionOptions(question: Question, rng: Rng): Question {
 }
 
 /**
- * Memilih sejumlah soal dari bank dengan prioritas:
- * 1) belum pernah muncul, 2) pernah dijawab salah, 3) sisanya (acak per tier).
+ * Memilih sejumlah soal dari bank dengan prioritas anti-repetisi:
+ * 1) belum pernah muncul (seenCount === 0)
+ * 2) pernah dijawab salah (diurutkan dari seenCount terkecil & paling lama dilihat)
+ * 3) sisanya (diurutkan dari seenCount terkecil & lastSeenAt paling lama agar soal baru terus bergilir)
  * Tidak pernah menghasilkan duplikat ID dalam satu paket.
  */
 export function selectPrioritizedQuestions(
@@ -64,8 +66,6 @@ export function selectPrioritizedQuestions(
     const stat = statsMap.get(q.id);
     if (!stat || stat.seenCount === 0) {
       unseen.push(q);
-    } else if (stat.wrongCount > 0 && !stat.lastCorrect) {
-      previouslyWrong.push(q);
     } else if (stat.wrongCount > 0) {
       previouslyWrong.push(q);
     } else {
@@ -73,10 +73,23 @@ export function selectPrioritizedQuestions(
     }
   }
 
+  // Urutkan soal yang sudah pernah muncul dari seenCount terkecil lalu lastSeenAt paling lama
+  // (dengan pengacakan awal agar urutan soal dengan seenCount & waktu sama tetap bervariasi).
+  const sortLeastRecentlySeen = (items: Question[]): Question[] => {
+    const preShuffled = shuffleArray(items, rng);
+    return preShuffled.sort((a, b) => {
+      const sa = statsMap.get(a.id);
+      const sb = statsMap.get(b.id);
+      const seenDiff = (sa?.seenCount ?? 0) - (sb?.seenCount ?? 0);
+      if (seenDiff !== 0) return seenDiff;
+      return (sa?.lastSeenAt ?? 0) - (sb?.lastSeenAt ?? 0);
+    });
+  };
+
   const orderedCandidates = [
     ...shuffleArray(unseen, rng),
-    ...shuffleArray(previouslyWrong, rng),
-    ...shuffleArray(seenCorrect, rng),
+    ...sortLeastRecentlySeen(previouslyWrong),
+    ...sortLeastRecentlySeen(seenCorrect),
   ];
 
   const picked = orderedCandidates.slice(0, Math.min(count, orderedCandidates.length));
@@ -84,4 +97,3 @@ export function selectPrioritizedQuestions(
 
   return randomizedOrder.map((q) => shuffleQuestionOptions(q, rng));
 }
-

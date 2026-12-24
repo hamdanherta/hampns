@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
-import { Download, Info, Trash2, Upload } from 'lucide-react';
+import { Download, Info, Monitor, Moon, Sun, Trash2, Upload } from 'lucide-react';
 import { APP_DEVELOPER, APP_VERSION } from '../config/skdConfig';
 import { repo, validateQuestionArrayJson } from '../db/repository';
+import { exportJsonFile } from '../engine/fileExport';
 import { useThemeStore } from '../hooks/useTheme';
 import { useToastStore } from '../hooks/useToast';
 import type { FontSizeScale, Question, ThemePreference } from '../types';
@@ -63,14 +64,23 @@ export function PengaturanPage() {
 
   const handleExportBackup = async () => {
     const payload = await repo.exportBackup();
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `hampns-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    pushToast('File backup JSON berhasil diunduh.', 'success');
+    const fileName = `hampns-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const jsonText = JSON.stringify(payload, null, 2);
+    const res = await exportJsonFile(fileName, jsonText);
+    if (res.cancelled) return;
+    if (!res.ok) {
+      pushToast(res.error ?? 'Gagal mengekspor file backup JSON.', 'error');
+      return;
+    }
+    if (res.method === 'android') {
+      pushToast(`Backup JSON tersimpan di ${res.location}.`, 'success');
+    } else if (res.method === 'electron') {
+      pushToast(`Backup JSON tersimpan di ${res.location}.`, 'success');
+    } else if (res.method === 'clipboard') {
+      pushToast('Backup JSON disalin ke clipboard.', 'info');
+    } else {
+      pushToast('File backup JSON berhasil diunduh.', 'success');
+    }
   };
 
   const handleImportBackupFile = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -100,10 +110,10 @@ export function PengaturanPage() {
     pushToast('Seluruh data lokal berhasil direset.', 'warning');
   };
 
-  const themeOptions: { value: ThemePreference; label: string }[] = [
-    { value: 'light', label: 'Mode Terang' },
-    { value: 'dark', label: 'Mode Malam' },
-    { value: 'system', label: 'Ikuti Sistem' },
+  const themeOptions: { value: ThemePreference; label: string; icon: typeof Sun }[] = [
+    { value: 'light', label: 'Terang', icon: Sun },
+    { value: 'dark', label: 'Gelap', icon: Moon },
+    { value: 'system', label: 'Sistem', icon: Monitor },
   ];
 
   const fontOptions: { value: FontSizeScale; label: string }[] = [
@@ -129,26 +139,32 @@ export function PengaturanPage() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-subtle">Tema Tampilan</p>
             <div
-              className="mt-2 inline-flex flex-wrap gap-1.5 rounded-full bg-elevated p-1"
+              className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-elevated p-1.5"
               role="radiogroup"
               aria-label="Pilih tema tampilan"
             >
-              {themeOptions.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={theme === opt.value}
-                  onClick={() => setTheme(opt.value)}
-                  className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-semibold transition active:scale-[0.97] sm:text-sm ${
-                    theme === opt.value
-                      ? 'bg-accent text-accent-ink shadow-card'
-                      : 'text-ink hover:text-accent'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+              {themeOptions.map((opt) => {
+                const Icon = opt.icon;
+                const active = theme === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    aria-label={opt.label}
+                    title={opt.label}
+                    onClick={() => setTheme(opt.value)}
+                    className={`inline-flex h-11 w-12 items-center justify-center rounded-full transition active:scale-95 ${
+                      active
+                        ? 'bg-accent text-accent-ink shadow-card'
+                        : 'text-muted hover:text-ink'
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                );
+              })}
             </div>
           </div>
 

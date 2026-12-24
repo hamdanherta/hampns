@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, Notification, protocol, shell } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, Notification, protocol, shell } = require('electron');
 const fs = require('node:fs');
 const http = require('node:http');
 const https = require('node:https');
@@ -215,6 +215,33 @@ function registerIpcHandlers() {
     isPackaged: app.isPackaged,
     userDataPath: app.getPath('userData'),
   }));
+
+  ipcMain.handle('hampns:save-json-file', async (_event, payload) => {
+    const rawName = String(payload?.fileName || 'hampns-backup.json');
+    const safeName = rawName.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const content = String(payload?.content ?? '');
+    const defaultPath = path.join(app.getPath('downloads'), safeName);
+
+    const { canceled, filePath } = await dialog.showSaveDialog(mainWindow ?? undefined, {
+      title: 'Simpan Backup JSON HamPNS',
+      defaultPath,
+      filters: [{ name: 'JSON File', extensions: ['json'] }],
+    });
+
+    if (canceled || !filePath) {
+      return { ok: false, cancelled: true };
+    }
+
+    try {
+      await fs.promises.writeFile(filePath, content, 'utf-8');
+      return { ok: true, filePath };
+    } catch (err) {
+      return {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Gagal menulis file backup JSON.',
+      };
+    }
+  });
 
   ipcMain.handle('hampns:show-notification', (_event, payload) => {
     if (!Notification.isSupported()) return false;

@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import type {
   Attempt,
   BookmarkRecord,
+  DailyParticipantRecord,
   MateriProgressRecord,
   Question,
   QuestionStat,
@@ -15,6 +16,7 @@ export class HamPNSDB extends Dexie {
   customQuestions!: EntityTable<Question, 'id'>;
   materiProgress!: EntityTable<MateriProgressRecord, 'slug'>;
   reminders!: EntityTable<ReminderSchedule, 'id'>;
+  dailyParticipants!: EntityTable<DailyParticipantRecord, 'id'>;
 
   constructor(name = 'HamPNSDB') {
     super(name);
@@ -32,6 +34,15 @@ export class HamPNSDB extends Dexie {
       customQuestions: 'id, subtest, category',
       materiProgress: 'slug, isRead, isBookmarked, updatedAt',
       reminders: 'id, time, enabled, mode',
+    });
+    this.version(3).stores({
+      attempts: 'id, mode, status, startedAt',
+      bookmarks: 'questionId, subtest, category, savedAt',
+      questionStats: 'questionId, subtest, category, lastSeenAt, wrongCount',
+      customQuestions: 'id, subtest, category',
+      materiProgress: 'slug, isRead, isBookmarked, updatedAt',
+      reminders: 'id, time, enabled, mode',
+      dailyParticipants: 'id, dayKey, normalizedName, recordedAt, attemptId',
     });
   }
 }

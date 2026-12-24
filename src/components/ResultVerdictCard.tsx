@@ -13,6 +13,7 @@ interface Props {
   total: number;
   maxTotal: number;
   modeLabel: string;
+  participantName?: string;
   subtests: VerdictSubtest[];
 }
 
@@ -42,7 +43,14 @@ const SPARKS = [
   { left: '88%', delay: '0.75s', size: 7 },
 ];
 
-export function ResultVerdictCard({ passed, total, maxTotal, modeLabel, subtests }: Props) {
+export function ResultVerdictCard({
+  passed,
+  total,
+  maxTotal,
+  modeLabel,
+  participantName,
+  subtests,
+}: Props) {
   const shown = useCountUp(total);
   const tone = passed
     ? 'from-emerald-600 to-green-500 shadow-[0_18px_48px_rgba(5,150,105,0.35)]'
@@ -82,7 +90,9 @@ export function ResultVerdictCard({ passed, total, maxTotal, modeLabel, subtests
           </svg>
         </div>
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/80">{modeLabel}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/80">
+            {participantName ? `${modeLabel} · ${participantName}` : modeLabel}
+          </p>
           <h1 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">
             {passed ? 'LOLOS PASSING GRADE' : 'BELUM LOLOS'}
           </h1>

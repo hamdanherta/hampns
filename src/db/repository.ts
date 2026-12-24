@@ -2,6 +2,7 @@ import type {
   Attempt,
   BackupPayload,
   BookmarkRecord,
+  DailyParticipantRecord,
   MateriProgressRecord,
   Option,
   OptionId,
@@ -10,6 +11,7 @@ import type {
   ReminderSchedule,
   Subtest,
 } from '../types';
+import { isDailyRecordExpired } from '../engine/dailyLeaderboard';
 import { db, type HamPNSDB } from './database';
 
 const VALID_SUBTESTS: readonly Subtest[] = ['TWK', 'TIU', 'TKP'];
@@ -213,6 +215,9 @@ export function validateBackupJson(rawJson: string): ValidationResult<BackupPayl
       customQuestions: obj.customQuestions as Question[],
       materiProgress: obj.materiProgress as MateriProgressRecord[],
       reminders: Array.isArray(obj.reminders) ? (obj.reminders as ReminderSchedule[]) : [],
+      dailyParticipants: Array.isArray(obj.dailyParticipants)
+        ? (obj.dailyParticipants as DailyParticipantRecord[])
+        : [],
     },
     errors: [],
   };
@@ -362,20 +367,50 @@ export function createRepository(database: HamPNSDB = db) {
       await database.reminders.delete(id);
     },
 
+    // --- Daily Participants (Klasemen & Tren Harian, auto-reset tiap 24 jam / ganti hari) ---
+    async recordDailyParticipant(record: DailyParticipantRecord): Promise<void> {
+      await database.dailyParticipants.put(record);
+    },
+
+    async pruneExpiredDailyParticipants(now: number = Date.now()): Promise<number> {
+      const all = await database.dailyParticipants.toArray();
+      const expiredIds = all.filter((r) => isDailyRecordExpired(r, now)).map((r) => r.id);
+      if (expiredIds.length > 0) {
+        await database.dailyParticipants.bulkDelete(expiredIds);
+      }
+      return expiredIds.length;
+    },
+
+    async listTodayParticipants(now: number = Date.now()): Promise<DailyParticipantRecord[]> {
+      await this.pruneExpiredDailyParticipants(now);
+      const active = await database.dailyParticipants.toArray();
+      return active
+        .filter((r) => !isDailyRecordExpired(r, now))
+        .sort((a, b) => a.recordedAt - b.recordedAt);
+    },
+
     // --- Backup & Restore ---
     async exportBackup(): Promise<BackupPayload> {
-      const [attempts, bookmarks, questionStats, customQuestions, materiProgress, reminders] =
-        await Promise.all([
-          database.attempts.toArray(),
-          database.bookmarks.toArray(),
-          database.questionStats.toArray(),
-          database.customQuestions.toArray(),
-          database.materiProgress.toArray(),
-          database.reminders.toArray(),
-        ]);
+      const [
+        attempts,
+        bookmarks,
+        questionStats,
+        customQuestions,
+        materiProgress,
+        reminders,
+        dailyParticipants,
+      ] = await Promise.all([
+        database.attempts.toArray(),
+        database.bookmarks.toArray(),
+        database.questionStats.toArray(),
+        database.customQuestions.toArray(),
+        database.materiProgress.toArray(),
+        database.reminders.toArray(),
+        database.dailyParticipants.toArray(),
+      ]);
 
       return {
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         app: 'HamPNS',
         attempts,
@@ -384,6 +419,7 @@ export function createRepository(database: HamPNSDB = db) {
         customQuestions,
         materiProgress,
         reminders,
+        dailyParticipants,
       };
     },
 
@@ -397,6 +433,9 @@ export function createRepository(database: HamPNSDB = db) {
       }
       const payload = validated.data;
       const incomingReminders = payload.reminders ?? [];
+      const incomingDaily = (payload.dailyParticipants ?? []).filter(
+        (r) => !isDailyRecordExpired(r),
+      );
 
       await database.transaction(
         'rw',
@@ -407,6 +446,7 @@ export function createRepository(database: HamPNSDB = db) {
           database.customQuestions,
           database.materiProgress,
           database.reminders,
+          database.dailyParticipants,
         ],
         async () => {
           if (strategy === 'replace') {
@@ -417,6 +457,7 @@ export function createRepository(database: HamPNSDB = db) {
               database.customQuestions.clear(),
               database.materiProgress.clear(),
               database.reminders.clear(),
+              database.dailyParticipants.clear(),
             ]);
           }
           if (payload.attempts.length > 0) await database.attempts.bulkPut(payload.attempts);
@@ -432,6 +473,9 @@ export function createRepository(database: HamPNSDB = db) {
           }
           if (incomingReminders.length > 0) {
             await database.reminders.bulkPut(incomingReminders);
+          }
+          if (incomingDaily.length > 0) {
+            await database.dailyParticipants.bulkPut(incomingDaily);
           }
         },
       );
@@ -462,6 +506,7 @@ export function createRepository(database: HamPNSDB = db) {
           database.customQuestions,
           database.materiProgress,
           database.reminders,
+          database.dailyParticipants,
         ],
         async () => {
           await Promise.all([
@@ -471,6 +516,7 @@ export function createRepository(database: HamPNSDB = db) {
             database.customQuestions.clear(),
             database.materiProgress.clear(),
             database.reminders.clear(),
+            database.dailyParticipants.clear(),
           ]);
         },
       );

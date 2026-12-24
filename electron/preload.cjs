@@ -4,6 +4,8 @@ contextBridge.exposeInMainWorld('hampnsDesktop', {
   isDesktopApp: true,
   platform: process.platform,
   getAppInfo: () => ipcRenderer.invoke('hampns:get-app-info'),
+  saveJsonFile: (fileName, content) =>
+    ipcRenderer.invoke('hampns:save-json-file', { fileName, content }),
   showNotification: (title, body) => ipcRenderer.invoke('hampns:show-notification', { title, body }),
   downloadAndInstallUpdate: (url, fileName) =>
     ipcRenderer.invoke('hampns:download-and-install-update', { url, fileName }),

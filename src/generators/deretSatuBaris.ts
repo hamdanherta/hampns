@@ -5,7 +5,7 @@ import { createRng, pickOne, randInt } from './rngBridge';
 export function generateDeretSatuBaris(seed?: number | string): Question {
   const rng = createRng(seed);
   const idSeed = `${Math.floor(rng() * 1e9)}`;
-  const patternType = randInt(rng, 1, 6);
+  const patternType = randInt(rng, 1, 8);
 
   let seq: number[] = [];
   let steps: string[] = [];
@@ -70,7 +70,7 @@ export function generateDeretSatuBaris(seed?: number | string): Question {
       `Setiap suku mulai suku ke-3 merupakan penjumlahan dua suku sebelumnya (pola Fibonacci).`,
       `Uji pola: ${seq[0]} + ${seq[1]} = ${seq[2]}, lalu ${seq[1]} + ${seq[2]} = ${seq[3]}.`,
     ];
-  } else {
+  } else if (patternType === 6) {
     // Dua larik selang-seling.
     const a0 = randInt(rng, 3, 18);
     const da = pickOne(rng, [3, 4, 5, 6]);
@@ -85,6 +85,31 @@ export function generateDeretSatuBaris(seed?: number | string): Question {
       `Larik genap (posisi 2, 4, 6): ${seq[1]}, ${seq[3]}, ${seq[5]} (pola ${dbTxt}).`,
     ];
     quickTip = 'Jika angka tampak naik-turun tidak beraturan, langsung pisahkan posisi ganjil dan posisi genap (pola 2 larik).';
+  } else if (patternType === 7) {
+    // Pola operasi campuran bergantian: x2 lalu +k.
+    const start = randInt(rng, 2, 7);
+    const addK = pickOne(rng, [1, 2, 3, 4, 5]);
+    seq = [start];
+    for (let i = 0; i < 5; i++) {
+      const prev = seq[seq.length - 1]!;
+      seq.push(i % 2 === 0 ? prev * 2 : prev + addK);
+    }
+    steps = [
+      `Pola operasi bergantian dua langkah: dikali 2, lalu ditambah ${addK}, lalu dikali 2 lagi, dan seterusnya.`,
+      `Verifikasi: ${seq[0]} x 2 = ${seq[1]}, ${seq[1]} + ${addK} = ${seq[2]}, ${seq[2]} x 2 = ${seq[3]}, ${seq[3]} + ${addK} = ${seq[4]}.`,
+    ];
+    quickTip = 'Bila selisih berubah-ubah tetapi tiap dua langkah tampak berlipat ganda, uji pola campuran kali-tambah.';
+  } else {
+    // Pola bilangan kubik + konstanta (n^3 + c).
+    const offset = randInt(rng, 1, 3);
+    const c = pickOne(rng, [-1, 0, 1, 2]);
+    seq = Array.from({ length: 5 }, (_, i) => Math.pow(i + offset, 3) + c);
+    const cText = c === 0 ? '' : c > 0 ? ` + ${c}` : ` - ${Math.abs(c)}`;
+    steps = [
+      `Bandingkan tiap suku dengan bilangan pangkat tiga terdekat (${offset}^3, ${offset + 1}^3, ${offset + 2}^3, ...).`,
+      `Pola mengikuti $(k + ${offset - 1})^3${cText}$.`,
+    ];
+    quickTip = 'Hafalkan kubik dasar (1, 8, 27, 64, 125, 216, 343) untuk langsung mengenali deret pangkat tiga.';
   }
 
   const missingIdx = seq.length - 1;

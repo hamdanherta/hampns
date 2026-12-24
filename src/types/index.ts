@@ -102,6 +102,10 @@ export interface Attempt {
   id: string;
   mode: TryoutMode;
   status: 'in_progress' | 'completed';
+  /** Nama peserta yang dimasukkan sebelum memulai tryout. */
+  participantName?: string;
+  /** Kunci tanggal lokal (YYYY-MM-DD) untuk pelacakan harian. */
+  dayKey?: string;
   startedAt: number;
   endedAt?: number;
   /** Total durasi jatah ujian dalam milidetik. */
@@ -198,6 +202,23 @@ export interface ReminderSchedule {
   lastTriggeredKey?: string;
 }
 
+export interface DailyParticipantRecord {
+  id: string;
+  attemptId: string;
+  participantName: string;
+  normalizedName: string;
+  mode: TryoutMode;
+  twk: number;
+  tiu: number;
+  tkp: number;
+  total: number;
+  maxTotal: number;
+  passed: boolean;
+  recordedAt: number;
+  /** Format tanggal lokal YYYY-MM-DD; otomatis dihapus saat ganti hari / lewat 24 jam. */
+  dayKey: string;
+}
+
 export interface BackupPayload {
   version: number;
   exportedAt: string;
@@ -208,5 +229,6 @@ export interface BackupPayload {
   customQuestions: Question[];
   materiProgress: MateriProgressRecord[];
   reminders?: ReminderSchedule[];
+  dailyParticipants?: DailyParticipantRecord[];
 }
 
