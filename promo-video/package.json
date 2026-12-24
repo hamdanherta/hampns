@@ -1,19 +1,20 @@
 {
   "name": "hampns-promo-video",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
   "scripts": {
-    "render": "remotion render src/index.ts HamPNSIntro ../HamPNS-Intro-9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
+    "dev": "remotion studio",
+    "render": "remotion render src/index.ts HamPNSIntro out/HamPNS-Intro-9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.242",
-    "lucide-react": "^0.475.0",
+    "@remotion/cli": "^4.0.286",
+    "@remotion/google-fonts": "^4.0.286",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.242"
+    "remotion": "^4.0.286"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.2"
   }
 }

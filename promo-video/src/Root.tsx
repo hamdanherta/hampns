@@ -1,17 +1,17 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { HamPNSIntro } from './HamPNSIntro';
-import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from './tokens';
+import { HamPNSVideo } from './HamPNSVideo';
+import { FPS, TOTAL_FRAMES } from './theme';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <Composition
       id="HamPNSIntro"
-      component={HamPNSIntro}
+      component={HamPNSVideo}
       durationInFrames={TOTAL_FRAMES}
       fps={FPS}
-      width={WIDTH}
-      height={HEIGHT}
+      width={1080}
+      height={1920}
     />
   );
 };
