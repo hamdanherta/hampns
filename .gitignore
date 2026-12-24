@@ -8,6 +8,8 @@ dev-dist/
 .vite/
 *.tsbuildinfo
 *.exe
+promo-video/node_modules/
+promo-video/.remotion/
 
 # Test artifacts
 playwright-report/
