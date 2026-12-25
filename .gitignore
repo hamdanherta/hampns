@@ -17,12 +17,16 @@ test-results/
 tests/screenshots/
 screenshots/
 
-# Android Gradle build cache
+# Android Gradle build cache & signing secrets
 android/.gradle/
 android/app/build/
 android/build/
 android/capacitor-cordova-android-plugins/build/
 android/local.properties
+android/keystore/
+android/keystore.properties
+*.jks
+*.keystore
 
 # OS / Editor
 .DS_Store
