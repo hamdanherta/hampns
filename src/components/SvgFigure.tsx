@@ -183,11 +183,12 @@ export function SvgFigure({ spec }: SvgFigureProps) {
     );
   }
 
-  // Serial
+  // Serial / Ketidaksamaan (4 atau 5 kotak)
+  const gridColsClass = spec.cells.length >= 5 ? 'grid-cols-5' : 'grid-cols-4';
   return (
     <div className="my-3 w-full max-w-full rounded-xl border border-border bg-elevated/40 p-2.5 sm:p-3">
       {spec.caption && <p className="mb-2 text-xs font-semibold text-muted">{spec.caption}</p>}
-      <div className="mx-auto grid max-w-lg grid-cols-4 gap-1.5 sm:gap-2.5">
+      <div className={`mx-auto grid max-w-lg ${gridColsClass} gap-1.5 sm:gap-2.5`}>
         {spec.cells.map((cell, idx) => (
           <SvgCellView key={idx} cell={cell} />
         ))}

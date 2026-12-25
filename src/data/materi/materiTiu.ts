@@ -553,5 +553,181 @@ export const MATERI_TIU: MateriEntry[] = [
       'Pecah 3 cek cepat (10 detik per atribut): bentuk yang belum ada -> arsiran yang belum ada -> jumlah titik/rotasi.',
     ],
   },
+  {
+    slug: 'tiu-verbal-analogi',
+    subtest: 'TIU',
+    subGroup: 'TIU Verbal',
+    category: 'Verbal Analogi',
+    summaryPoints: [
+      'Verbal Analogi mengukur kemampuan menemukan kesetaraan hubungan makna antara dua pasang kata atau dua struktur kalimat.',
+      'Jenis relasi yang sering muncul: alat-fungsi, profesi-objek kerja, sebab-akibat, bagian-keseluruhan, bahan-produk, intensitas, dan sinonim/antonim.',
+      'Kunci utamanya adalah menyusun kalimat penghubung yang tepat dan mempertahankan arah urutan kata (kiri ke kanan).',
+    ],
+    formulaCards: [
+      {
+        id: 'ana-1',
+        title: 'Kesetaraan Relasi & Arah',
+        formula: 'A : B = C : D \\iff \\text{Relasi}(A \\to B) = \\text{Relasi}(C \\to D)',
+        example: 'Stetoskop : Dokter = Teleskop : Astronom (alat -> profesi).',
+      },
+    ],
+    examples: [
+      {
+        prompt: 'SEISMOGRAF : GEMPA = ANEMOMETER : ...',
+        steps: [
+          'Susun kalimat penghubung: "Seismograf adalah alat untuk mengukur gempa."',
+          'Terapkan ke kanan: "Anemometer adalah alat untuk mengukur kecepatan angin."',
+        ],
+        answer: 'ANGIN',
+      },
+      {
+        prompt: 'HANGAT : PANAS = GERIMIS : ...',
+        steps: [
+          'Relasi intensitas: hangat adalah tingkat lebih ringan dari panas.',
+          'Tingkat lebih kuat dari gerimis adalah badai / hujan lebat.',
+        ],
+        answer: 'BADAI',
+      },
+    ],
+    commonTraps: [
+      'Tertukar arah relasi (misalnya kiri profesi -> alat, tetapi memilih opsi kanan alat -> profesi).',
+      'Memilih kata yang hanya satu tema tanpa relasi persis sama.',
+    ],
+    timeTips: [
+      'Selalu ucapkan kalimat penghubung dalam hati dan langsung eliminasi opsi yang arah relasinya terbalik.',
+    ],
+  },
+  {
+    slug: 'tiu-penalaran-induktif',
+    subtest: 'TIU',
+    subGroup: 'TIU Verbal',
+    category: 'Penalaran Induktif',
+    summaryPoints: [
+      'Penalaran Induktif menarik generalisasi, hipotesis penjelasan, prediksi tren, atau evaluasi argumen (memperkuat/memperlemah) berdasarkan fakta dan data khusus.',
+      'Berbeda dari silogisme deduktif yang bersifat pasti mutlak, simpulan induktif bersifat probabilistik dan harus proporsional dengan bukti.',
+      'Waspadai perbedaan antara korelasi (terjadi bersamaan) dan kausalitas (sebab-akibat langsung).',
+    ],
+    formulaCards: [
+      {
+        id: 'ind-1',
+        title: 'Kaidah Evaluasi Argumen Induktif',
+        formula: '\\text{Fakta Khusus} \\xrightarrow{\\text{Induksi}} \\text{Generalisasi Terukur (Non-Mutlak)}',
+        example: '82% responden lulus rutin simulasi -> latihan rutin cenderung berkorelasi positif dengan kelulusan.',
+      },
+    ],
+    examples: [
+      {
+        prompt: 'Setelah sistem antrean daring aktif, waktu tunggu turun dari 48 menit ke 14 menit dan jumlah layanan naik 35%. Apa simpulan paling didukung fakta?',
+        steps: [
+          'Amati dua fakta konkret: waktu tunggu lebih singkat dan kapasitas layanan naik.',
+          'Hindari opsi yang menambah klaim di luar teks (misal tunjangan naik atau pasti berhasil di semua kota).',
+        ],
+        answer: 'Sistem antrean daring berkontribusi pada peningkatan efisiensi dan kapasitas layanan harian.',
+      },
+      {
+        prompt: 'Bagaimana cara memperlemah klaim bahwa lampu jalan adalah penyebab tunggal turunnya kecelakaan malam hari?',
+        steps: [
+          'Cari faktor penyebab alternatif yang terjadi pada periode waktu yang sama.',
+          'Misalnya: perbaikan jalan berlubang dan pemasangan pita kejut pada bulan yang sama.',
+        ],
+        answer: 'Menunjukkan adanya intervensi keselamatan lain pada periode yang sama.',
+      },
+    ],
+    commonTraps: [
+      'Terjebak memilih opsi berklaim mutlak ("selalu", "pasti 100%", "semua") padahal data hanya dari sampel terbatas.',
+      'Menganggap dua fenomena yang naik bersamaan pasti saling menyebabkan langsung.',
+    ],
+    timeTips: [
+      'Coret dulu opsi yang mengandung kata ekstrem atau topik baru yang tidak disinggung dalam paragraf fakta.',
+    ],
+  },
+  {
+    slug: 'tiu-kecukupan-data',
+    subtest: 'TIU',
+    subGroup: 'TIU Numerik',
+    category: 'Kecukupan Data',
+    summaryPoints: [
+      'Soal Kecukupan Data tidak selalu meminta hasil akhir; fokus utamanya adalah menilai apakah informasi pada pernyataan (1) dan/atau (2) cukup untuk menentukan jawaban tunggal.',
+      'Uji pernyataan (1) secara terpisah dahulu, lalu uji pernyataan (2) secara terpisah (lupakan sementara isi pernyataan (1)).',
+      'Gabungkan (1) dan (2) hanya apabila masing-masing secara sendiri belum menghasilkan jawaban tunggal.',
+    ],
+    formulaCards: [
+      {
+        id: 'ds-1',
+        title: 'Alur Keputusan 3 Langkah',
+        formula: '\\text{Uji } (1) \\to \\text{Uji } (2) \\to \\text{Jika keduanya gagal, uji } (1)+(2)',
+        example: 'x + y = 10 dan x - y = 4 -> 2 persamaan unik 2 variabel -> cukup bersama-sama.',
+      },
+    ],
+    examples: [
+      {
+        prompt: 'Berapakah nilai x jika (1) x + y = 12 dan (2) x - y = 4?',
+        steps: [
+          'Cek (1) saja: banyak pasangan (x, y) -> tidak cukup.',
+          'Cek (2) saja: banyak pasangan (x, y) -> tidak cukup.',
+          'Gabungkan (1)+(2): 2x = 16 -> x = 8 (tunggal).',
+        ],
+        answer: 'DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan SAJA tidak cukup.',
+      },
+      {
+        prompt: 'Berapakah panjang sisi persegi s > 0 jika (1) keliling 24 m dan (2) luas 36 m^2?',
+        steps: [
+          'Cek (1) saja: 4s = 24 -> s = 6 (cukup).',
+          'Cek (2) saja: s^2 = 36 dengan s > 0 -> s = 6 (cukup).',
+        ],
+        answer: 'Pernyataan (1) SAJA cukup dan pernyataan (2) SAJA juga cukup.',
+      },
+    ],
+    commonTraps: [
+      'Terbawa membawa informasi pernyataan (1) saat sedang menguji pernyataan (2) sendirian.',
+      'Mengira dua persamaan selalu cukup padahal persamaan kedua hanya kelipatan persamaan pertama.',
+    ],
+    timeTips: [
+      'Begitu yakin ada solusi tunggal (1 variabel 1 persamaan linear), tidak perlu membuang waktu menghitung angka desimalnya.',
+    ],
+  },
+  {
+    slug: 'tiu-figural-ketidaksamaan',
+    subtest: 'TIU',
+    subGroup: 'TIU Figural',
+    category: 'Figural Ketidaksamaan',
+    summaryPoints: [
+      'Figural Ketidaksamaan meminta peserta menemukan 1 gambar yang melanggar kesamaan pola dari 4 gambar lainnya.',
+      'Perbedaan biasanya terletak pada salah satu atribut: jenis bangun, pola arsiran/isi, jumlah titik/elemen, simetri, atau sudut rotasi.',
+      'Bandingkan keempat gambar yang seragam terlebih dahulu untuk memastikan aturan mayoritasnya konsisten.',
+    ],
+    formulaCards: [
+      {
+        id: 'fbeda-1',
+        title: 'Cek 4 Atribut Cepat',
+        formula: '\\text{Atribut} = \\{\\text{Bentuk}, \\text{Arsiran}, \\text{Jumlah Elemen}, \\text{Rotasi}\\}',
+        example: '4 gambar berarsiran solid dan 1 gambar berarsiran bergaris -> gambar bergaris adalah jawabannya.',
+      },
+    ],
+    examples: [
+      {
+        prompt: 'Dari 5 gambar bangun datar, 4 gambar memiliki arsiran penuh (solid) dan 1 gambar memiliki arsiran bergaris (striped). Mana yang berbeda?',
+        steps: [
+          'Identifikasi kesamaan mayoritas: 4 gambar berarsiran penuh.',
+          'Satu gambar menyimpang pada atribut arsiran (bergaris).',
+        ],
+        answer: 'Gambar dengan arsiran bergaris.',
+      },
+      {
+        prompt: 'Empat panah mengarah tegak lurus (0, 90, 180, 270 derajat) dan satu panah miring 45 derajat. Mana yang berbeda?',
+        steps: [
+          'Kelompok mayoritas mengikuti rotasi kelipatan 90 derajat.',
+          'Panah miring 45 derajat menyimpang dari aturan rotasi mayoritas.',
+        ],
+        answer: 'Panah dengan sudut rotasi 45 derajat.',
+      },
+    ],
+    commonTraps: [
+      'Mengira rotasi 90/180/270 derajat adalah bentuk berbeda padahal hanya bangun identik yang diputar.',
+    ],
+    timeTips: [
+      'Pindai atribut paling mencolok lebih dulu: arsiran -> jumlah titik -> bentuk -> arah rotasi.',
+    ],
+  },
 ];
 

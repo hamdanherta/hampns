@@ -62,10 +62,12 @@ export interface CategoryMeta {
     | 'deret-1-baris'
     | 'deret-matriks'
     | 'perbandingan-kuantitatif'
+    | 'kecukupan-data'
     | 'soal-cerita'
     | 'figural-serial'
     | 'figural-analogi'
-    | 'figural-matriks';
+    | 'figural-matriks'
+    | 'figural-ketidaksamaan';
 }
 
 export const CATEGORIES: CategoryMeta[] = [
@@ -79,6 +81,8 @@ export const CATEGORIES: CategoryMeta[] = [
   // TIU Verbal
   { slug: 'tiu-silogisme', subtest: 'TIU', group: 'TIU Verbal', name: 'Silogisme' },
   { slug: 'tiu-penalaran-analitis', subtest: 'TIU', group: 'TIU Verbal', name: 'Penalaran Analitis' },
+  { slug: 'tiu-verbal-analogi', subtest: 'TIU', group: 'TIU Verbal', name: 'Verbal Analogi' },
+  { slug: 'tiu-penalaran-induktif', subtest: 'TIU', group: 'TIU Verbal', name: 'Penalaran Induktif' },
 
   // TIU Numerik (Generator unlimited)
   {
@@ -110,6 +114,13 @@ export const CATEGORIES: CategoryMeta[] = [
     generatorKey: 'perbandingan-kuantitatif',
   },
   {
+    slug: 'tiu-kecukupan-data',
+    subtest: 'TIU',
+    group: 'TIU Numerik',
+    name: 'Kecukupan Data',
+    generatorKey: 'kecukupan-data',
+  },
+  {
     slug: 'tiu-soal-cerita',
     subtest: 'TIU',
     group: 'TIU Numerik',
@@ -139,6 +150,13 @@ export const CATEGORIES: CategoryMeta[] = [
     name: 'Matriks Gambar',
     generatorKey: 'figural-matriks',
   },
+  {
+    slug: 'tiu-figural-ketidaksamaan',
+    subtest: 'TIU',
+    group: 'TIU Figural',
+    name: 'Figural Ketidaksamaan',
+    generatorKey: 'figural-ketidaksamaan',
+  },
 
   // TKP
   { slug: 'tkp-pelayanan-publik', subtest: 'TKP', group: 'TKP', name: 'Pelayanan Publik' },
@@ -167,7 +185,7 @@ export function getCategoryByName(subtest: Subtest, name: string): CategoryMeta 
   );
 }
 
-export const APP_VERSION = '1.5.0';
+export const APP_VERSION = '1.6.0';
 export const APP_DEVELOPER = 'Herta Devlabs by Hamdani';
 export const GITHUB_OWNER = 'hamdanherta';
 export const GITHUB_REPO = 'hampns';

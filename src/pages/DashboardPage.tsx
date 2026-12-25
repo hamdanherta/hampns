@@ -222,7 +222,7 @@ export function DashboardPage() {
                 to="/belajar"
                 className="text-xs font-semibold text-accent hover:underline"
               >
-                Lihat 21 kategori
+                Lihat 25 kategori
               </Link>
             </div>
 
@@ -276,7 +276,7 @@ export function DashboardPage() {
                 </div>
                 <div className="mt-4">
                   <p className="text-[14px] font-semibold leading-snug text-ink">TIU Matriks</p>
-                  <p className="tabular-nums mt-0.5 text-[12px] text-subtle">8 generator · PG 80</p>
+                  <p className="tabular-nums mt-0.5 text-[12px] text-subtle">10 generator · PG 80</p>
                 </div>
               </Link>
 
@@ -312,7 +312,7 @@ export function DashboardPage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[13.5px] font-semibold text-ink">Mode Belajar</p>
-                  <p className="truncate text-[12px] text-subtle">21 kategori · Acak</p>
+                  <p className="truncate text-[12px] text-subtle">25 kategori · Acak</p>
                 </div>
                 <ChevronRight className="h-4 w-4 shrink-0 text-subtle transition group-hover:text-accent" aria-hidden="true" />
               </Link>
@@ -693,7 +693,7 @@ export function DashboardPage() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[14px] font-semibold text-ink">Mode Belajar</p>
-              <p className="truncate text-[12px] text-muted">21 kategori · Generator acak</p>
+              <p className="truncate text-[12px] text-muted">25 kategori · Generator acak</p>
             </div>
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

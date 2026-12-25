@@ -44,8 +44,7 @@ export function buildTryoutQuestions(
   const tiuPlan: GeneratorKey[] =
     mode === 'full'
       ? [
-          // 18 Numerik (termasuk 4 Deret Matriks) + 8 Figural (termasuk 3 Matriks Gambar) = 26 generated + 9 verbal = 35
-          'berhitung-cepat',
+          // 17 Numerik (termasuk Kecukupan Data & Deret Matriks) + 9 Figural (termasuk Ketidaksamaan) = 26 generated + 9 verbal = 35
           'berhitung-cepat',
           'berhitung-cepat',
           'berhitung-cepat',
@@ -55,15 +54,14 @@ export function buildTryoutQuestions(
           'deret-matriks',
           'deret-matriks',
           'deret-matriks',
-          'deret-matriks',
           'perbandingan-kuantitatif',
           'perbandingan-kuantitatif',
-          'perbandingan-kuantitatif',
+          'kecukupan-data',
+          'kecukupan-data',
+          'kecukupan-data',
           'soal-cerita',
           'soal-cerita',
           'soal-cerita',
-          'soal-cerita',
-          'figural-serial',
           'figural-serial',
           'figural-serial',
           'figural-analogi',
@@ -71,17 +69,26 @@ export function buildTryoutQuestions(
           'figural-matriks',
           'figural-matriks',
           'figural-matriks',
+          'figural-ketidaksamaan',
+          'figural-ketidaksamaan',
         ]
       : [
-          // Mini 11 TIU: 3 verbal + 8 generated (1 dari setiap generator!)
-          'berhitung-cepat',
-          'deret-1-baris',
-          'deret-matriks',
-          'perbandingan-kuantitatif',
-          'soal-cerita',
-          'figural-serial',
-          'figural-analogi',
-          'figural-matriks',
+          // Mini 11 TIU: 3 verbal + 8 generated (mengacak 8 dari 10 generator agar variasi selalu segar)
+          ...shuffleArray<GeneratorKey>(
+            [
+              'berhitung-cepat',
+              'deret-1-baris',
+              'deret-matriks',
+              'perbandingan-kuantitatif',
+              'kecukupan-data',
+              'soal-cerita',
+              'figural-serial',
+              'figural-analogi',
+              'figural-matriks',
+              'figural-ketidaksamaan',
+            ],
+            rng,
+          ).slice(0, 8),
         ];
 
   const verbalCount = Math.max(0, tiuTarget - tiuPlan.length);

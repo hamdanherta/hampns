@@ -383,3 +383,98 @@ export function generateFiguralMatriks(seed?: number | string): Question {
   };
 }
 
+/**
+ * Generator TIU Figural: Ketidaksamaan (Odd-One-Out).
+ * 4 gambar mengikuti aturan visual yang sama dan 1 gambar berbeda (arsiran, jumlah titik, jenis bangun, atau arah rotasi).
+ */
+export function generateFiguralKetidaksamaan(seed?: number | string): Question {
+  const rng = createRng(seed);
+  const idSeed = `${Math.floor(rng() * 1e9)}`;
+  const rule = randInt(rng, 1, 4);
+
+  let oddCell: SvgFigureCell;
+  let normalCells: SvgFigureCell[] = [];
+  let reasonText = '';
+
+  if (rule === 1) {
+    // 4 bangun berbeda tetapi semuanya memiliki arsiran yang sama; 1 bangun arsirannya berbeda.
+    const fills = shuffleArray(FILL_MODES, rng);
+    const commonFill = fills[0]!;
+    const oddFill = fills[1]!;
+    const shapes = shuffleArray(BASE_SHAPES, rng).slice(0, 5);
+    const dots = randInt(rng, 1, 3);
+    normalCells = shapes.slice(0, 4).map((shape) => ({
+      primitives: [{ shape, x: 50, y: 50, size: 30, rotation: 0, fill: commonFill, dotCount: dots }],
+    }));
+    oddCell = {
+      primitives: [{ shape: shapes[4]!, x: 50, y: 50, size: 30, rotation: 0, fill: oddFill, dotCount: dots }],
+    };
+    reasonText = `Keempat gambar lain memiliki pola arsiran "${commonFill}", sedangkan satu gambar berbeda karena berarsiran "${oddFill}".`;
+  } else if (rule === 2) {
+    // 4 gambar punya jumlah titik genap/sama; 1 gambar punya jumlah titik berbeda.
+    const shapes = shuffleArray(BASE_SHAPES, rng).slice(0, 5);
+    const fill = pickOne(rng, FILL_MODES);
+    const commonDots = pickOne(rng, [2, 3, 4]);
+    const oddDots = commonDots === 2 ? 4 : commonDots - 1;
+    normalCells = shapes.slice(0, 4).map((shape) => ({
+      primitives: [{ shape, x: 50, y: 50, size: 29, rotation: 0, fill, dotCount: commonDots }],
+    }));
+    oddCell = {
+      primitives: [{ shape: shapes[4]!, x: 50, y: 50, size: 29, rotation: 0, fill, dotCount: oddDots }],
+    };
+    reasonText = `Keempat gambar lain memiliki tepat ${commonDots} titik di bagian bawah, sedangkan satu gambar berbeda karena memiliki ${oddDots} titik.`;
+  } else if (rule === 3) {
+    // 4 gambar berbentuk panah dengan rotasi kelipatan 90° (0, 90, 180, 270); 1 gambar bentuk/rotasi diagonal 45° berbeda.
+    const fill = pickOne(rng, FILL_MODES);
+    const dots = randInt(rng, 1, 2);
+    const baseAngles = [0, 90, 180, 270];
+    normalCells = baseAngles.map((rotation) => ({
+      primitives: [{ shape: 'arrow', x: 50, y: 50, size: 30, rotation, fill, dotCount: dots }],
+    }));
+    const oddFill = FILL_MODES.find((f) => f !== fill) ?? 'solid';
+    oddCell = {
+      primitives: [{ shape: 'arrow', x: 50, y: 50, size: 30, rotation: 45, fill: oddFill, dotCount: dots }],
+    };
+    reasonText = `Keempat panah lain mengarah tegak lurus (kelipatan 90°) dengan arsiran "${fill}", sedangkan satu panah berbeda karena miring 45° dan berarsiran "${oddFill}".`;
+  } else {
+    // 4 gambar menggunakan bangun segi banyak (poligon) identik dengan rotasi berbeda; 1 gambar menggunakan lingkaran/bintang berbeda.
+    const polygons: SvgShapeKind[] = ['triangle', 'square', 'pentagon', 'hexagon'];
+    const commonShape = pickOne(rng, polygons);
+    const oddShape: SvgShapeKind = pickOne(rng, ['circle', 'star', 'cross']);
+    const fill = pickOne(rng, FILL_MODES);
+    normalCells = [0, 45, 90, 135].map((rotation) => ({
+      primitives: [{ shape: commonShape, x: 50, y: 50, size: 30, rotation, fill, dotCount: 1 }],
+    }));
+    oddCell = {
+      primitives: [{ shape: oddShape, x: 50, y: 50, size: 30, rotation: 0, fill, dotCount: 1 }],
+    };
+    reasonText = `Keempat gambar lain adalah bangun "${commonShape}" yang hanya diputar sudutnya, sedangkan satu gambar berbeda karena berbentuk "${oddShape}".`;
+  }
+
+  const { options, correctId } = buildUniqueSvgOptions(oddCell, normalCells, rng);
+
+  return {
+    id: `gen-fig-beda-${idSeed}`,
+    subtest: 'TIU',
+    category: 'Figural Ketidaksamaan',
+    materiSlug: 'tiu-figural-ketidaksamaan',
+    body: 'Amati kelima gambar berikut (A sampai E). Empat gambar memiliki kesamaan pola, sedangkan satu gambar berbeda. Pilih gambar yang berbeda!',
+    svg: {
+      kind: 'serial',
+      cells: options.map((opt) => ({
+        label: opt.id,
+        primitives: opt.svg?.primitives ?? [],
+      })),
+      caption: 'Figural Ketidaksamaan (Temukan 1 Gambar yang Berbeda)',
+    },
+    options,
+    correctId,
+    explanation: [
+      reasonText,
+      `Dengan membandingkan kelima pilihan, gambar yang tidak mengikuti kesamaan pola adalah opsi ${correctId}.`,
+    ],
+    quickTip: 'Pada Figural Ketidaksamaan, cek cepat 4 atribut berurutan: jenis bangun, arsiran/isi, jumlah elemen/titik, dan arah rotasi.',
+    source: 'generated',
+  };
+}
+
