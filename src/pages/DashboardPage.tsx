@@ -5,6 +5,7 @@ import {
   Award,
   Bell,
   BookOpen,
+  Brain,
   CheckCircle2,
   ChevronRight,
   ClipboardCheck,
@@ -166,6 +167,14 @@ export function DashboardPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[16px] font-semibold text-ink">Ringkasan Belajar SKD</h2>
             <div className="flex items-center gap-2.5">
+              <Link
+                to="/tes-iq"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-[13px] font-semibold text-ink shadow-card transition hover:border-accent hover:text-accent active:scale-[0.98]"
+              >
+                <Brain className="h-4 w-4 text-accent" aria-hidden="true" />
+                <span>Tes IQ</span>
+              </Link>
+
               <Link
                 to="/tryout?mode=mini"
                 className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-[13px] font-semibold text-ink shadow-card transition hover:border-accent hover:text-accent active:scale-[0.98]"
@@ -616,6 +625,14 @@ export function DashboardPage() {
               <span className="whitespace-nowrap">Mini {mini.durationMinutes} mnt</span>
             </Link>
           </div>
+
+          <Link
+            to="/tes-iq"
+            className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-accent/25 bg-accent-soft px-3.5 py-2 text-[12px] font-bold text-accent transition active:scale-[0.98] sm:text-[13px]"
+          >
+            <Brain className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Hitung Skor IQ Standar (Kartu JPG)</span>
+          </Link>
         </section>
 
         {/* Pending Tryout Card (Mobile) */}

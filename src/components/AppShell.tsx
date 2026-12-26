@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   Bookmark,
   BookOpen,
+  Brain,
   ClipboardCheck,
   Download,
   FileText,
@@ -34,6 +35,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/belajar', label: 'Mode Belajar', shortLabel: 'Belajar', icon: BookOpen },
   { to: '/materi', label: 'Rangkuman Materi', shortLabel: 'Materi', icon: FileText },
   { to: '/tryout', label: 'Tryout CAT', shortLabel: 'Tryout', icon: ClipboardCheck },
+  { to: '/tes-iq', label: 'Tes IQ Standar', shortLabel: 'Tes IQ', icon: Brain },
   { to: '/riwayat', label: 'Riwayat & Statistik', shortLabel: 'Skor', icon: History },
   { to: '/pengaturan', label: 'Pengaturan', shortLabel: 'Atur', icon: Settings },
 ];
@@ -48,6 +50,7 @@ const MOBILE_NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Beranda', shortLabel: 'Utama', icon: LayoutDashboard },
   { to: '/belajar', label: 'Mode Belajar', shortLabel: 'Belajar', icon: BookOpen },
   { to: '/tryout', label: 'Tryout CAT', shortLabel: 'Tryout', icon: ClipboardCheck },
+  { to: '/tes-iq', label: 'Tes IQ Standar', shortLabel: 'Tes IQ', icon: Brain },
   { to: '/pengaturan', label: 'Pengaturan', shortLabel: 'Atur', icon: Settings },
 ];
 

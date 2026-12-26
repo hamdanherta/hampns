@@ -248,3 +248,7 @@ html[data-font-size='large'] {
 @keyframes motivation-float-b { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(16px, -10px) scale(1.1); } }
 @keyframes motivation-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes motivation-quote-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Kartu Sertifikat Skor IQ */
+.iq-card { animation: verdict-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+

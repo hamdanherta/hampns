@@ -243,6 +243,36 @@ function registerIpcHandlers() {
     }
   });
 
+  ipcMain.handle('hampns:save-binary-file', async (_event, payload) => {
+    const rawName = String(payload?.fileName || 'hampns-iq.jpg');
+    const safeName = rawName.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const ext = String(payload?.ext || 'jpg').replace(/[^a-zA-Z0-9]/g, '') || 'jpg';
+    const base64Data = String(payload?.base64Data ?? '');
+    const defaultDir = app.getPath('pictures') || app.getPath('downloads');
+    const defaultPath = path.join(defaultDir, safeName);
+
+    const { canceled, filePath } = await dialog.showSaveDialog(mainWindow ?? undefined, {
+      title: 'Simpan Kartu Skor IQ (JPG)',
+      defaultPath,
+      filters: [{ name: 'JPEG Image', extensions: [ext, 'jpeg'] }],
+    });
+
+    if (canceled || !filePath) {
+      return { ok: false, cancelled: true };
+    }
+
+    try {
+      const buffer = Buffer.from(base64Data, 'base64');
+      await fs.promises.writeFile(filePath, buffer);
+      return { ok: true, filePath };
+    } catch (err) {
+      return {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Gagal menyimpan file gambar.',
+      };
+    }
+  });
+
   ipcMain.handle('hampns:show-notification', (_event, payload) => {
     if (!Notification.isSupported()) return false;
     const title = String(payload?.title || 'HamPNS');

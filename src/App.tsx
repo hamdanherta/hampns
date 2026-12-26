@@ -13,6 +13,7 @@ import { TryoutPage } from './pages/TryoutPage';
 import { HasilPage } from './pages/HasilPage';
 import { RiwayatPage } from './pages/RiwayatPage';
 import { PengaturanPage } from './pages/PengaturanPage';
+import { TesIqPage } from './pages/TesIqPage';
 
 export function App() {
   const location = useLocation();
@@ -47,7 +48,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (!location.pathname.startsWith('/tryout')) {
+    if (!location.pathname.startsWith('/tryout') && !location.pathname.startsWith('/tes-iq')) {
       setExamFullscreen(false);
     }
   }, [location.pathname]);
@@ -75,6 +76,10 @@ export function App() {
         <Route
           path="/tryout"
           element={<TryoutPage onExamActiveChange={setExamFullscreen} />}
+        />
+        <Route
+          path="/tes-iq"
+          element={<TesIqPage onExamActiveChange={setExamFullscreen} />}
         />
         <Route path="/hasil/:attemptId" element={<HasilPage />} />
         <Route path="/riwayat" element={<RiwayatPage />} />
