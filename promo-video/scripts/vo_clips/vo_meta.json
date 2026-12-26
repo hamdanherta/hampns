@@ -1,0 +1,66 @@
+[
+  {
+    "id": "s1_hook",
+    "max_s": 7.5,
+    "rate": "+16%",
+    "text": "Susah cari materi belajar SKD CPNS? [pause=140ms] Catatan berantakan, soal monoton, dan simulasi harus terus online!",
+    "path": "d:\\HAMDANI\\PROJECT_DONE\\APLIKASI\\WEB\\hampns\\promo-video\\scripts\\vo_clips\\s1_hook.mp3",
+    "duration_s": 7.5117
+  },
+  {
+    "id": "s2_hero",
+    "max_s": 6.5,
+    "rate": "+16%",
+    "text": "[excited]Kenalin, HamPNS![/excited] Aplikasi belajar dan simulasi CAT offline, dikembangkan oleh Herta Devlabs.",
+    "path": "d:\\HAMDANI\\PROJECT_DONE\\APLIKASI\\WEB\\hampns\\promo-video\\scripts\\vo_clips\\s2_hero.mp3",
+    "duration_s": 7.2098
+  },
+  {
+    "id": "s3_cat",
+    "max_s": 7.5,
+    "rate": "+15%",
+    "text": "Rasakan simulasi CAT asli! Seratus sepuluh soal dengan timer seratus menit, plus cek otomatis lulus passing grade.",
+    "path": "d:\\HAMDANI\\PROJECT_DONE\\APLIKASI\\WEB\\hampns\\promo-video\\scripts\\vo_clips\\s3_cat.mp3",
+    "duration_s": 7.1169
+  },
+  {
+    "id": "s4_features",
+    "max_s": 8.5,
+    "rate": "+16%",
+    "text": "Semua fitur lengkap di satu tempat! Dua puluh lima kategori soal acak, rangkuman materi, tes IQ ber-sertifikat, dan alarm belajar.",
+    "path": "d:\\HAMDANI\\PROJECT_DONE\\APLIKASI\\WEB\\hampns\\promo-video\\scripts\\vo_clips\\s4_features.mp3",
+    "duration_s": 8.7888
+  },
+  {
+    "id": "s5_scale",
+    "max_s": 5.5,
+    "rate": "+15%",
+    "text": "Soal selalu baru tiap sesi! [excited]Pantau grafik skor tiap hari, seratus persen offline tanpa kuota.[/excited]",
+    "path": "d:\\HAMDANI\\PROJECT_DONE\\APLIKASI\\WEB\\hampns\\promo-video\\scripts\\vo_clips\\s5_scale.mp3",
+    "duration_s": 6.072
+  },
+  {
+    "id": "s6_platforms",
+    "max_s": 6.5,
+    "rate": "+15%",
+    "text": "Hadir dalam dua versi platform! Windows Desktop yang lega di laptop, dan Android yang praktis di genggaman.",
+    "path": "d:\\HAMDANI\\PROJECT_DONE\\APLIKASI\\WEB\\hampns\\promo-video\\scripts\\vo_clips\\s6_platforms.mp3",
+    "duration_s": 6.3855
+  },
+  {
+    "id": "s7_update",
+    "max_s": 6.5,
+    "rate": "+16%",
+    "text": "Sudah punya aplikasinya? [excited]Update sekarang![/excited] Buka Pengaturan, klik Cek Update Sekarang, lalu Download dan Install!",
+    "path": "d:\\HAMDANI\\PROJECT_DONE\\APLIKASI\\WEB\\hampns\\promo-video\\scripts\\vo_clips\\s7_update.mp3",
+    "duration_s": 7.3027
+  },
+  {
+    "id": "s8_outro",
+    "max_s": 6.5,
+    "rate": "+14%",
+    "text": "Belum download? [excited]Download gratis sekarang di portoda titik my titik id![/excited] HamPNS, oleh Herta Devlabs.",
+    "path": "d:\\HAMDANI\\PROJECT_DONE\\APLIKASI\\WEB\\hampns\\promo-video\\scripts\\vo_clips\\s8_outro.mp3",
+    "duration_s": 7.024
+  }
+]

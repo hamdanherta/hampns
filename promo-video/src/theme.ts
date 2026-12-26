@@ -1,105 +1,110 @@
-import { Easing, interpolate } from 'remotion';
+import { Easing, interpolate, spring } from 'remotion';
 
-// ============================================================================
-// HamPNS Exact Color Palette (Never pitch-black #000000!)
-// ============================================================================
-export const COLORS = {
-  canvasLight: '#F6F8FC',
-  canvasSoft: '#E8F0FE',
-  surface: '#FFFFFF',
-  elevated: '#F0F4FA',
-  navyDark: '#0F1D3A',
-  navyCard: '#17284D',
-  navyElevated: '#1F3463',
-  cobalt: '#0B57D0',
-  cobaltBright: '#237BFF',
-  cobaltDeep: '#0944A3',
+export const FPS = 30;
+export const WIDTH = 1080;
+export const HEIGHT = 1920;
+
+// 120 BPM: 1 beat = 0.50s = 15 frames; 1 bar = 2.00s = 60 frames
+export const BPM = 120;
+export const FRAMES_PER_BEAT = 15;
+export const FRAMES_PER_BAR = 60;
+
+// Swappable Brand Palette Tokens — HamPNS Royal Cobalt Blue + Luminous Studio White
+export const THEME = {
+  bgCanvas: '#FFFFFF',
+  bgSurface: '#F6F8FC',
+  bgElevated: '#EEF2F9',
   inkPrimary: '#0F1D3A',
   inkSecondary: '#4B5874',
   inkMuted: '#8FA2BE',
-  borderSubtle: '#E2E8F4',
+  borderHairline: 'rgba(15, 29, 58, 0.07)',
+  accent: '#0B57D0',
+  accentHover: '#0944A3',
+  accentLight: '#3B82F6',
+  accentGlow: '#60A5FA',
+  accentSoft: '#E8F0FE',
+  accentGradient: 'linear-gradient(135deg, #0B57D0 0%, #3B82F6 100%)',
   ok: '#0B6E4F',
-  okBright: '#10B981',
+  okLight: '#10B981',
   okSoft: '#E6F6EF',
-  warn: '#D97706',
+  warn: '#B45309',
   warnSoft: '#FEF3C7',
   danger: '#DC2626',
   dangerSoft: '#FEE2E2',
+  shadowTinted: '0 26px 64px -14px rgba(11, 87, 208, 0.18)',
+  shadowDevice: '0 32px 72px -16px rgba(15, 29, 58, 0.22), 0 12px 28px -8px rgba(11, 87, 208, 0.14)',
+  shadowCard: '0 14px 34px -10px rgba(15, 29, 58, 0.08)',
+  fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
 } as const;
 
-// ============================================================================
-// Beat-Sync Timing Constants (128 BPM @ 30 FPS)
-// ============================================================================
-export const FPS = 30;
-export const BPM = 128;
-export const FRAMES_PER_BEAT = (60 / BPM) * FPS; // 14.0625
-export const FRAMES_PER_BAR = FRAMES_PER_BEAT * 4; // 56.25
+// Core Easing Curves (motion-graphic-style Section 4.1)
+export const EXPO_OUT = Easing.bezier(0.16, 1, 0.3, 1);
+export const WHIP_EASE = Easing.bezier(0.76, 0, 0.24, 1);
+export const TACTILE_OVERSHOOT = Easing.bezier(0.34, 1.4, 0.64, 1);
 
-export const barToFrame = (bar: number) => Math.round(bar * FRAMES_PER_BAR);
-export const beatToFrame = (beat: number) => Math.round(beat * FRAMES_PER_BEAT);
-
-export const TOTAL_BARS = 22;
-export const TOTAL_FRAMES = barToFrame(TOTAL_BARS); // 1238 frames (41.27s)
-
-// Scene boundaries locked to exact musical bars
-export const SCENES = {
-  s1Hook: { start: barToFrame(0), end: barToFrame(2.5) },         // 0 - 141
-  s2Hero: { start: barToFrame(2.5), end: barToFrame(4.5) },       // 141 - 253
-  s3Cat: { start: barToFrame(4.5), end: barToFrame(7.5) },        // 253 - 422
-  s4Categories: { start: barToFrame(7.5), end: barToFrame(10.5) },// 422 - 591
-  s5Strobe: { start: barToFrame(10.5), end: barToFrame(12.5) },   // 591 - 703
-  s6Analytics: { start: barToFrame(12.5), end: barToFrame(15.5) },// 703 - 872
-  s7Platforms: { start: barToFrame(15.5), end: barToFrame(18.5) },// 872 - 1041
-  s8Outro: { start: barToFrame(18.5), end: TOTAL_FRAMES },        // 1041 - 1238
-} as const;
-
-// ============================================================================
-// Signature Easing Curves (AI-Skill-MG Section 2)
-// ============================================================================
-export const EASE_EXPO_OUT = Easing.bezier(0.16, 1, 0.3, 1);
-export const EASE_QUART_IN_OUT = Easing.bezier(0.76, 0, 0.24, 1);
-
-export const SPRING_TACTILE = {
-  mass: 0.85,
-  stiffness: 220,
-  damping: 20,
-};
-
-export const SPRING_SNAPPY = {
-  mass: 0.75,
-  stiffness: 260,
-  damping: 22,
-};
-
-/**
- * Returns a rhythmic 0..1 beat pulse that peaks right on each 128 BPM beat
- * and decays sharply, keeping subtle kinetic life synced to the kick drum.
- */
-export function beatPulse(globalFrame: number, decay = 5.5): number {
-  const beatPos = (globalFrame % FRAMES_PER_BEAT) / FRAMES_PER_BEAT;
-  return Math.exp(-beatPos * decay);
-}
-
-/**
- * Clamped eased interpolation helper.
- */
-export function easeRange(
-  frame: number,
-  inStart: number,
-  inEnd: number,
-  outStart: number,
-  outEnd: number,
-  easing = EASE_EXPO_OUT,
-): number {
-  return interpolate(frame, [inStart, inEnd], [outStart, outEnd], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing,
+export const springPop = (frame: number, delay = 0) =>
+  spring({
+    frame: Math.max(0, frame - delay),
+    fps: FPS,
+    config: { stiffness: 300, damping: 22, mass: 0.9 },
   });
-}
 
-// ============================================================================
-// Typography Font Families
-// ============================================================================
-export const FONT_SANS = '"Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
-export const FONT_MONO = '"JetBrains Mono", ui-monospace, monospace';
+export const springSmooth = (frame: number, delay = 0) =>
+  spring({
+    frame: Math.max(0, frame - delay),
+    fps: FPS,
+    config: { stiffness: 200, damping: 26, mass: 1.0 },
+  });
+
+// Optical Focus-Blur Transition wrapper helper (in: 0..10f, out: last 8f)
+export const sceneFocusStyle = (frame: number, durationInFrames: number, isFirst = false, isLast = false) => {
+  const inDur = 10;
+  const outDur = 8;
+
+  const inProgress = isFirst
+    ? 1
+    : interpolate(frame, [0, inDur], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: EXPO_OUT,
+      });
+
+  const outProgress = isLast
+    ? 0
+    : interpolate(frame, [durationInFrames - outDur, durationInFrames], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: WHIP_EASE,
+      });
+
+  const blurIn = (1 - inProgress) * 14;
+  const blurOut = outProgress * 16;
+  const scaleIn = interpolate(inProgress, [0, 1], [0.955, 1]);
+  const scaleOut = interpolate(outProgress, [0, 1], [1, 1.05]);
+  const opacity = inProgress * (1 - outProgress);
+
+  return {
+    opacity,
+    transform: `scale(${(scaleIn * scaleOut).toFixed(4)})`,
+    filter: blurIn + blurOut > 0.2 ? `blur(${(blurIn + blurOut).toFixed(1)}px)` : 'none',
+  };
+};
+
+// Beat pulse helper (subtle organic energy on every 120 BPM downbeat)
+export const beatPulse = (globalFrame: number, strength = 1) => {
+  const inBeat = globalFrame % FRAMES_PER_BEAT;
+  return Math.exp(-inBeat * 0.35) * strength;
+};
+
+// Scene timeline aligned to 120 BPM half-bars (30f = 1.0s) & measured VO durations (Total: 59.0s)
+export const TIMELINE = {
+  s1: { from: 0, dur: 240 },      // 0.0s - 8.0s (4.0 bars)
+  s2: { from: 240, dur: 210 },    // 8.0s - 15.0s (3.5 bars)
+  s3: { from: 450, dur: 240 },    // 15.0s - 23.0s (4.0 bars)
+  s4: { from: 690, dur: 270 },    // 23.0s - 32.0s (4.5 bars)
+  s5: { from: 960, dur: 180 },    // 32.0s - 38.0s (3.0 bars)
+  s6: { from: 1140, dur: 210 },   // 38.0s - 45.0s (3.5 bars)
+  s7: { from: 1350, dur: 210 },   // 45.0s - 52.0s (3.5 bars)
+  s8: { from: 1560, dur: 210 },   // 52.0s - 59.0s (3.5 bars)
+  totalFrames: 1770,              // 59.0s @ 30fps
+} as const;
