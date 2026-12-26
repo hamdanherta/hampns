@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
-import { Download, Info, Monitor, Moon, Sun, Trash2, Upload } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Brain, ChevronRight, Download, Info, Monitor, Moon, Sun, Trash2, Upload } from 'lucide-react';
 import { APP_DEVELOPER, APP_VERSION } from '../config/skdConfig';
 import { repo, validateQuestionArrayJson } from '../db/repository';
 import { exportJsonFile } from '../engine/fileExport';
@@ -124,6 +125,30 @@ export function PengaturanPage() {
 
   return (
     <div className="space-y-5">
+      {/* Pintasan Tes IQ Standar di bagian paling atas Pengaturan */}
+      <Link
+        to="/tes-iq"
+        className="group flex items-center justify-between gap-3 rounded-[22px] bg-gradient-to-r from-[#0B57D0] to-[#237BFF] p-5 text-white shadow-[0_14px_34px_rgba(11,87,208,0.28)] transition hover:brightness-105 active:scale-[0.99] sm:rounded-[20px] sm:p-6"
+      >
+        <div className="flex min-w-0 items-center gap-3.5">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
+            <Brain className="h-6 w-6 text-white" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-[16px] font-bold leading-snug text-white sm:text-[18px]">
+              Tes IQ Standar &amp; Sertifikat JPG
+            </p>
+            <p className="mt-0.5 text-xs text-white/85">
+              Ukur skor IQ 4 domain kognitif · Simpan JPG &amp; bagikan ke sosmed
+            </p>
+          </div>
+        </div>
+        <ChevronRight
+          className="h-5 w-5 shrink-0 text-white/90 transition group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
+      </Link>
+
       <section className="rounded-[22px] bg-surface p-5 shadow-card sm:rounded-[20px] sm:p-6">
         <h1 className="text-[20px] font-bold tracking-[-0.02em] text-ink sm:text-[24px]">Pengaturan</h1>
         <p className="mt-1 text-[13px] text-muted">

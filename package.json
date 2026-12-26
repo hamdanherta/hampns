@@ -1,7 +1,7 @@
 {
   "name": "hampns",
   "private": true,
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "HamPNS: Aplikasi latihan dan simulasi tryout SKD CPNS (TWK, TIU, TKP) offline-first",
   "author": "HamPNS",
   "main": "electron/main.cjs",

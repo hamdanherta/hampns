@@ -50,7 +50,6 @@ const MOBILE_NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Beranda', shortLabel: 'Utama', icon: LayoutDashboard },
   { to: '/belajar', label: 'Mode Belajar', shortLabel: 'Belajar', icon: BookOpen },
   { to: '/tryout', label: 'Tryout CAT', shortLabel: 'Tryout', icon: ClipboardCheck },
-  { to: '/tes-iq', label: 'Tes IQ Standar', shortLabel: 'Tes IQ', icon: Brain },
   { to: '/pengaturan', label: 'Pengaturan', shortLabel: 'Atur', icon: Settings },
 ];
 
